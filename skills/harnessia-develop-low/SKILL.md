@@ -23,4 +23,4 @@ Run only on explicit invocation for this task. Follow project rules, use the use
 
 Report the result, evidence and gaps in a few lines. Prioritize up to three findings without hiding blockers. Do not commit, push, publish, deploy, migrate live data or delegate without explicit authorization.
 
-For routine work stop here. For architecture, UI or a requested specialist consult only the matching row in [routing](../../references/skill-routing.md). For other nontrivial work use the relevant entry in [Choose references](../../references/lifecycle.md#choose-references). For releases use [Delivery and operation](../../references/lifecycle.md#5-delivery-and-operation).
+For routine work stop here. For nontrivial work, use [Choose references](../../references/lifecycle.md#choose-references). Find an unfamiliar section by searching [the index](../../INDEX.tsv) for its topic; read only matching lines in the guide. For releases use [Delivery and operation](../../references/lifecycle.md#5-delivery-and-operation).

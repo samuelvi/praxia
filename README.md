@@ -62,6 +62,19 @@ python3 -B scripts/link.py unlink /ruta/al/proyecto --client both
 
 Abre una sesión nueva en la raíz correcta. Escribe `/harnessia-develop-` y comprueba que aparecen los tres modos. Prueba `/harnessia-develop-low revisa los cambios locales sin editar`. Si falta alguno, comprueba los enlaces, los permisos de lectura de la Source y posibles IDs duplicados. En un Space, revisa la selección y vuelve a preparar el cliente.
 
+## Índice para consultas puntuales
+
+Los tres modos comparten [INDEX.tsv](INDEX.tsv). Sus filas indican el tipo, la ruta relativa a este repositorio, las líneas y el tema. Busca una sección por su título o ruta. Por ejemplo, desde la raíz de la instalación:
+
+```sh
+grep -iF 'rust' INDEX.tsv
+grep -iF 'accesibilidad' INDEX.tsv
+```
+
+Lee solo el intervalo pertinente de la guía. Las filas de skills y comandos llevan `-` porque se invocan completos a través del cliente. El índice no se importa automáticamente ni sustituye las instrucciones obligatorias. Para un archivo conocido, ve directamente al archivo. Para relaciones entre módulos, el agente puede consultar un grafo existente del proyecto, si está disponible. No se requiere Graphify.
+
+Al modificar las guías, ejecuta `python3 -B scripts/catalog.py` y revisa el cambio en `INDEX.tsv`. Con `python3 -B scripts/catalog.py --check` verificas sin escribir las rutas y anclas locales, los tres modos manuales, sus adaptadores y la vigencia del índice. Usa Python 3.9 o posterior. El índice incluye solo documentación de esta distribución, no el código ni los datos del proyecto que la utiliza.
+
 ## Cómo se organiza
 
 | Necesidad | Referencias |

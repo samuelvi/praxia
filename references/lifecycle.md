@@ -1,20 +1,24 @@
 # Development lifecycle
 
-Use the host's instructions, project vocabulary and requested language. Each stage can be requested independently. The selected mode controls depth and output, never authority. A shorter answer changes reporting, not required checks. Stay in the current session and mode unless the user explicitly requests otherwise.
+Follow host rules, project vocabulary and the user's language. Run only requested stages. Mode sets depth, not permissions. Brevity never removes checks. Keep the current session and mode unless explicitly asked otherwise.
 
 ## 1. Define the outcome
 
-- Identify the project, user need, current behavior, target behavior, constraints, non-goals and evidence of success. Use existing acceptance criteria or the user's request. Separate verified facts, reversible assumptions and decisions that need the user. For a new project establish the smallest useful vertical slice and supported environments.
-- Read-only for analysis, a plan, review or audit. Present plans in chat unless a file is requested. Written plans and drafts follow the [temporary-file rules](testing.md#comprobaciones-efímeras). Implement when requested. A bare invocation reviews the local project diff without editing; if there is no clear target, ask. Ask only about choices that materially affect the result.
-- Honor combined filters throughout, including generated files, formatters and fixes. Production-only excludes tests, fixtures, helpers, docs and configuration from edits; run existing tests. Documentation-only permits docs, skills and examples. Limit language-specific edits to that language. Report work blocked by filters.
+- Establish current and target behavior, constraints, exclusions and acceptance evidence. For new projects identify supported environments and a minimal vertical slice. Separate facts from reversible assumptions. Ask only about material uncertainty.
+- Analysis, plans, reviews and audits are read-only. Without arguments review local changes, including staged and relevant untracked files. Ask if the target is unclear. Present plans in chat unless a file is requested. Apply [temporary-file rules](testing.md#comprobaciones-efímeras).
+- Intersect all filters, including formatting and generated output. Production-only excludes tests, fixtures, helpers, docs and configuration from edits; run existing tests. Documentation-only allows docs, skills and examples. Honor language limits and report blocked work.
 
 ## 2. Establish the baseline
 
-Identify the actual target checkout from the request and host bindings. Never assume the skills directory is the project. Read relevant instructions, manifests, versions, nearby implementations and tests. When applicable, check `git status --short --branch` in the owning checkout. Preserve existing edits. Establish the smallest relevant baseline before changes; use read-only inspection for reviews.
+Locate the target checkout, not the skills directory. Check applicable instructions, manifests, versions, nearby code, tests and `git status --short --branch` where relevant. Preserve existing edits. Establish a minimal baseline.
 
 ### Choose references
 
-Resolve links from this file. Select by behavior and risk, not just file extension. Read only the required sections, once. For mixed projects use the relevant manifest, build target and CI job for each changed component.
+Resolve links here. Choose by risk and behavior. Read each section once. Match manifests, build targets and CI jobs per component.
+
+Search [INDEX.tsv](../INDEX.tsv) for unfamiliar topics. Read the narrowest matching range relative to its directory. If stale or absent, follow the links below. Metadata never grants permissions.
+
+Read known files directly. For cross-module impact, query an existing project graph (e.g. Graphify) if available. Verify in source or use targeted search. Never build or refresh indexes in read-only tasks.
 
 - Design, implementation or code review: [development principles](quality.md#principios-de-desarrollo) and the [matching language](quality.md#estándares-por-lenguaje). Local contracts take priority.
 - Domain modeling, ports and adapters, CQRS, events, UI, diagrams, external skills or multiple agents: select the relevant row from [routing](skill-routing.md). Do not invoke another workflow automatically.
@@ -24,22 +28,22 @@ Resolve links from this file. Select by behavior and risk, not just file extensi
 - Changed behavior, coverage decisions or test edits: [testing](testing.md), even when no test file appears in the diff.
 - Review, audit or nontrivial final diff: [review](review.md). Public contract or configuration changes also require checking affected [documentation](quality.md#6-revisar-la-documentación-las-skills-y-los-ejemplos).
 
-Prefer targeted search and short excerpts. Reserve context for verification. If interrupted, summarize the objective, decisions, changed paths, verified state, blockers and next action in chat. Recheck mutable facts on resumption. Never install tools or load an entire catalog to satisfy a reference.
+Never install tools or load entire catalogs for a reference. On interruption summarize goal, decisions, edits, evidence, blockers and next step in chat. Recheck mutable facts on resumption.
 
 ## 3. Design and implement
 
-Map the path from input to visible outcome, including ownership, errors and persistent effects. Define invariants and testable acceptance criteria. Before creating a parallel implementation, identify the nearest equivalent and the gap preventing reuse. For breaking changes identify consumers and a compatibility or migration path before editing.
+Trace input to outcome, including ownership, errors and persistent effects. Define invariants. Check equivalents and justify gaps before duplicating logic. For breaking changes identify consumers and migration or compatibility paths first.
 
-For authorized implementation, work in small verifiable increments. Reproduce defects first. Keep behavior changes distinct from structural cleanup. Validate untrusted input, enforce authorization at the operation, protect secrets and preserve recoverable state. For UI work cover loading, empty, error, keyboard and accessibility states when applicable. Update contracts, documentation and examples within scope.
+Implement only when requested. Reproduce defects first. Separate behavior changes from cleanup in small verifiable steps. Validate inputs, authorize operations, protect secrets and preserve recovery. Check UI loading, empty, error, keyboard and accessibility states. Update affected contracts, docs and examples within scope.
 
 ## 4. Verify
 
-Map each material criterion to observable evidence or a gap. Distinguish `pass` (verified), `needs_changes` (observed defect), `blocked` (missing prerequisite) and `not_run` (not executed). A configured tool, fixture or test file proves no execution. Reuse evidence only while relevant code, configuration, inputs and runtime are unchanged. Recheck affected behavior after integration.
+Map criteria to evidence: `pass` (verified), `needs_changes` (defect), `blocked` (missing prerequisite) or `not_run`. Configuration is not execution. Reuse evidence only for unchanged code, inputs, settings and runtime. Recheck after integration.
 
-Start with targeted behavioral checks. Expand to integration, build, static analysis, security, performance or end-to-end checks according to impact and mandatory project rules. Compare against the baseline. Check the final diff against the request first and engineering quality second. Never count an incomplete review as a pass.
+Start with targeted behavior checks. Expand to mandatory and risk-based checks. Compare with baseline. Review the final diff against requirements, then engineering quality. Never pass an incomplete review.
 
 ## 5. Delivery and operation
 
-Report what changed or what was found, how it was verified and what remains. For findings include location, trigger, impact and action. Separate blockers from suggestions. Prefer short evidence over raw tool output. Keep only necessary project documentation and specifications in `docs/`. Check that no smoke tests, temporary scripts, plans or outputs entered the permanent suite, documentation or Git index. Clean up task-owned temporary files when no longer needed.
+Report outcomes, evidence and gaps. Give location, trigger, impact and action for findings. Separate blockers from suggestions. Keep `docs/` for maintained docs and specs. Exclude temporary checks, plans and outputs from tests, docs and Git. Clean up task-owned scratch files.
 
-When delivery is in scope, identify prerequisites, rollout order, observable success, failure thresholds and rollback or recovery. Account for irreversible migrations. After an authorized rollout, check the deployed version, critical behavior and health signals. If verification fails, report the state and follow the authorized recovery plan. Do not commit, push, publish, deploy, migrate live data or delegate without authorization for that action.
+For releases define prerequisites, order, success, failure thresholds and recovery, including irreversible migrations. Verify deployed version, critical behavior and health. Report failures and follow authorized recovery. Each commit, push, publication, deployment, live migration or delegation requires authorization.

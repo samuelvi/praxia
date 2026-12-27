@@ -1,0 +1,99 @@
+kind	path	lines	topic
+readme	README.md	1-107	Harnessia Skills
+readme	README.md	5-20	Primer uso
+readme	README.md	21-64	Instalación
+readme	README.md	25-40	Space gestionado por Harnessia
+readme	README.md	41-57	Proyecto independiente
+readme	README.md	58-64	Qué ve cada cliente
+readme	README.md	65-77	Índice para consultas puntuales
+readme	README.md	78-91	Cómo se organiza
+readme	README.md	92-102	Combinar capacidades
+readme	README.md	103-107	Agentes
+skill	skills/harnessia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
+skill	skills/harnessia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
+skill	skills/harnessia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
+command	adapters/opencode/harnessia-develop-high.md	-	Deep development, architecture, migration or audit with risk and release evidence.
+command	adapters/opencode/harnessia-develop-low.md	-	Focused development, fix or review. Minimal context and a short result.
+command	adapters/opencode/harnessia-develop-mid.md	-	Develop a feature, fix or review across a module and its direct consumers.
+guide	references/architecture/cqrs.md	1-27	CQRS, eventos y auditoría
+guide	references/architecture/cqrs.md	5-15	Determinar la fuente de verdad
+guide	references/architecture/cqrs.md	16-24	Ejemplo: estado actual con eventos
+guide	references/architecture/cqrs.md	25-27	Qué comprobar
+guide	references/architecture/ddd.md	1-27	DDD: descubrir el modelo antes de diseñar clases
+guide	references/architecture/ddd.md	5-11	Del relato al límite
+guide	references/architecture/ddd.md	12-20	Elegir el agregado
+guide	references/architecture/ddd.md	21-27	Ejemplo: plazas de una sesión
+guide	references/architecture/event-sourcing.md	1-28	Event Sourcing: decidir, registrar y reconstruir
+guide	references/architecture/event-sourcing.md	5-8	Cuándo merece el coste
+guide	references/architecture/event-sourcing.md	9-16	Camino de escritura
+guide	references/architecture/event-sourcing.md	17-23	Proyecciones y recuperación
+guide	references/architecture/event-sourcing.md	24-28	Ejemplo y criterios de aceptación
+guide	references/architecture/hexagonal.md	1-45	Arquitectura hexagonal: puertos y adaptadores
+guide	references/architecture/hexagonal.md	5-12	Diseñar una operación vertical
+guide	references/architecture/hexagonal.md	13-40	Dos organizaciones válidas
+guide	references/architecture/hexagonal.md	41-45	Ejemplo de verificación
+guide	references/architecture.md	1-34	Arquitectura y contratos compartidos
+guide	references/architecture.md	5-17	Elegir sin imponer patrones
+guide	references/architecture.md	18-23	Antes de cambiar un contrato
+guide	references/architecture.md	24-29	Responsabilidades y dependencias
+guide	references/architecture.md	30-34	Efectos y recuperación
+guide	references/bibliography.md	1-26	Autores, bibliografía y criterios de uso
+guide	references/bibliography.md	5-17	Modelado y arquitectura
+guide	references/bibliography.md	18-23	Interfaz y experiencia
+guide	references/bibliography.md	24-26	Catálogos opcionales
+guide	references/code-smells.md	1-18	Señales para refactorizar
+guide	references/debugging.md	1-9	Diagnóstico de fallos
+guide	references/design/diagrams.md	1-32	Diagramas que explican decisiones
+guide	references/design/direction.md	1-25	Dirección visual y experiencia de uso
+guide	references/design/direction.md	5-12	Establecer el contrato visual
+guide	references/design/direction.md	13-20	Sistema mínimo
+guide	references/design/direction.md	21-25	Ejemplo: asignar plazas
+guide	references/design/layout.md	1-24	Maquetación, accesibilidad y comprobación visual
+guide	references/design/layout.md	3-11	Web
+guide	references/design/layout.md	12-17	Escritorio y móvil nativos
+guide	references/design/layout.md	18-24	Cierre proporcional
+guide	references/lifecycle.md	1-49	Development lifecycle
+guide	references/lifecycle.md	5-10	1. Define the outcome
+guide	references/lifecycle.md	11-32	2. Establish the baseline
+guide	references/lifecycle.md	15-32	Choose references
+guide	references/lifecycle.md	33-38	3. Design and implement
+guide	references/lifecycle.md	39-44	4. Verify
+guide	references/lifecycle.md	45-49	5. Delivery and operation
+guide	references/quality.md	1-94	Mejorar la calidad del código
+guide	references/quality.md	5-14	Alcance
+guide	references/quality.md	15-28	Principios de desarrollo
+guide	references/quality.md	29-34	Preparación
+guide	references/quality.md	35-40	Estándares por lenguaje
+guide	references/quality.md	41-46	1. Mejorar el análisis estático y los controles de calidad
+guide	references/quality.md	47-52	2. Refactorizar, deduplicar y extraer constantes
+guide	references/quality.md	53-58	3. Retirar auxiliares exclusivos de pruebas
+guide	references/quality.md	59-62	4. Retirar código heredado o de compatibilidad
+guide	references/quality.md	63-66	5. Corregir errores lógicos
+guide	references/quality.md	67-74	6. Revisar la documentación, las skills y los ejemplos
+guide	references/quality.md	75-78	Pruebas permanentes y comprobaciones temporales
+guide	references/quality.md	79-88	Validar y entregar
+guide	references/quality.md	89-94	Referencias de diseño
+guide	references/review.md	1-25	Revisión funcional y técnica
+guide	references/review.md	5-12	Delimitar la revisión
+guide	references/review.md	13-16	1. ¿Cumple el objetivo?
+guide	references/review.md	17-20	2. ¿Es correcta la solución?
+guide	references/review.md	21-25	Cierre
+guide	references/skill-routing.md	1-44	Selección de conocimiento
+guide	references/skill-routing.md	20-36	Especialistas opcionales
+guide	references/skill-routing.md	37-44	Agentes
+guide	references/standards/csharp.md	1-6	C# y .NET
+guide	references/standards/go.md	1-6	Go
+guide	references/standards/php.md	1-6	PHP
+guide	references/standards/python.md	1-6	Python
+guide	references/standards/rust.md	1-7	Rust
+guide	references/standards/swift.md	1-6	Swift
+guide	references/standards/typescript.md	1-6	JavaScript y TypeScript
+guide	references/testing.md	1-26	Pruebas permanentes y comprobaciones temporales
+guide	references/testing.md	3-12	Decidir si hace falta una prueba
+guide	references/testing.md	13-19	Demostrar comportamiento
+guide	references/testing.md	20-26	Comprobaciones efímeras
+template	templates/README.md	1-10	Plantillas de trabajo
+template	templates/api-operation.md	1-21	Operación de API: [nombre]
+template	templates/event.md	1-24	Evento: [hecho en pasado]
+template	templates/interface.md	1-10	Interfaz: [tarea principal]
+template	templates/use-case.md	1-11	Caso de uso: [intención]
