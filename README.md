@@ -14,6 +14,8 @@ Abre el proyecto o el Space configurado y escribe **un comando por tarea** en el
 
 Empieza por `mid` si el cambio recorre un módulo. El modo determina la profundidad, no los permisos. **«Revisa»** pide una revisión sin editar. Sin argumentos se revisa el diff local. **«Mejora»** pide aplicar y verificar cambios sobre el objetivo indicado. Si hay varios proyectos, indica cuál. Los análisis y planes son de solo lectura. Ningún modo se hereda de la tarea anterior.
 
+Para convertir una experiencia en una práctica reutilizable, usa la skill opcional [`/harnessia-practice`](skills/harnessia-practice/SKILL.md). Indica qué falló, qué funcionó y cómo lo comprobaste. Revisa la propuesta antes de incorporarla a una guía o skill. Consulta [cómo ampliar la colección](references/extensions.md).
+
 Puedes combinar filtros: `solo PHP`, `solo producción`, `solo documentación`, `sin modificar archivos`. Pide por separado acciones como crear un commit, publicar o desplegar. Los planes se presentan en el chat; los borradores, comprobaciones puntuales y resultados provisionales siguen las [reglas de temporales](references/testing.md#comprobaciones-efímeras).
 
 **Protección de credenciales obligatoria en los tres modos.** El agente no debe pedir secretos por chat ni exponer sus valores. Solo puede acceder a archivos de credenciales cuando sea necesario y tenga autorización explícita. Debe ocultar los valores con `<REDACTED>` antes de mostrar o guardar cualquier salida y [detener la entrega](references/review.md#cierre) si sospecha una filtración. Estas instrucciones guían al agente; no instalan un detector de secretos ni un bloqueo automático en Git.
@@ -120,12 +122,14 @@ Puedes usar el mismo modo antes y después de implementar. Por ejemplo, para ins
 
 El agente [elige por capacidad](references/skill-routing.md#especialistas-opcionales). Por ejemplo, tus [criterios de código limpio](references/quality.md#principios-de-desarrollo) exigen claridad. Una skill de refactorización puede aportar la técnica para simplificar una función. Si es manual, debes invocarla expresamente. Si el cliente no la ofrece, siguen vigentes los mismos criterios.
 
-## Roles opcionales
+## Roles y prácticas opcionales
 
 Por defecto trabaja **un agente**. La profundidad no autoriza delegar. En OpenCode selecciona [harnessia-orchestrator](agents/harnessia-orchestrator.md) como principal. En Claude Code coordina la sesión principal. Ambos pueden encargar una implementación acotada a [harnessia-developer](agents/harnessia-developer.md) y una revisión independiente a [harnessia-reviewer](agents/harnessia-reviewer.md). El revisor solo lee y busca: entrégale requisitos y diff. Los agentes heredan el modelo salvo política local. Ningún proveedor es obligatorio.
 
 En un Space, `mid` y `high` declaran los roles asociados. Prepara el Space para materializarlos. En instalaciones independientes añade `--agents` a `link`, `check` y `unlink`. Los adaptadores de Claude se generan desde `agents/` con `scripts/catalog.py`.
 
 Ejemplo para el coordinador: «Corrige el error de redondeo. Delega la implementación y pide una revisión independiente del diff. No publiques cambios». El coordinador verifica los resultados; si falta un especialista debe indicar el límite.
+
+Para habilitar `/harnessia-practice`, selecciona `skills/harnessia-practice` en el Space o añade `--skill harnessia-practice` a los tres comandos de enlace.
 
 Una autorrevisión no sustituye una revisión independiente. Consulta las [reglas de delegación](references/skill-routing.md#agentes).

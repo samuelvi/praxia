@@ -1,22 +1,24 @@
 kind	path	lines	topic
-readme	README.md	1-131	Harnessia Skills
-readme	README.md	5-20	Primer uso
-readme	README.md	21-36	Configurar preferencias
-readme	README.md	37-82	Instalación
-readme	README.md	41-58	Space gestionado por Harnessia
-readme	README.md	59-75	Proyecto independiente
-readme	README.md	76-82	Qué ve cada cliente
-readme	README.md	83-95	Índice para consultas puntuales
-readme	README.md	96-109	Cómo se organiza
-readme	README.md	110-122	Mejorar código y combinar capacidades
-readme	README.md	123-131	Roles opcionales
+readme	README.md	1-135	Harnessia Skills
+readme	README.md	5-22	Primer uso
+readme	README.md	23-38	Configurar preferencias
+readme	README.md	39-84	Instalación
+readme	README.md	43-60	Space gestionado por Harnessia
+readme	README.md	61-77	Proyecto independiente
+readme	README.md	78-84	Qué ve cada cliente
+readme	README.md	85-97	Índice para consultas puntuales
+readme	README.md	98-111	Cómo se organiza
+readme	README.md	112-124	Mejorar código y combinar capacidades
+readme	README.md	125-135	Roles y prácticas opcionales
 skill	skills/harnessia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 skill	skills/harnessia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
 skill	skills/harnessia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
+skill	skills/harnessia-practice/SKILL.md	-	Turn a verified lesson into a reusable, project-independent engineering practice.
 skill	skills/harnessia-setup/SKILL.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
 command	adapters/opencode/harnessia-develop-high.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 command	adapters/opencode/harnessia-develop-low.md	-	Focused development, fix or review. Minimal context and a short result.
 command	adapters/opencode/harnessia-develop-mid.md	-	Develop a feature, fix or review across a module and its direct consumers.
+command	adapters/opencode/harnessia-practice.md	-	Turn a verified lesson into a reusable, project-independent engineering practice.
 command	adapters/opencode/harnessia-setup.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
 agent	agents/harnessia-developer.md	-	Implement a bounded behavior change and verify it against explicit acceptance criteria.
 agent	agents/harnessia-orchestrator.md	-	Coordinate a scoped change, select relevant expertise and verify delivery against the request.
@@ -58,6 +60,10 @@ guide	references/design/layout.md	1-24	Maquetación, accesibilidad y comprobaci�
 guide	references/design/layout.md	3-11	Web
 guide	references/design/layout.md	12-17	Escritorio y móvil nativos
 guide	references/design/layout.md	18-24	Cierre proporcional
+guide	references/extensions.md	1-21	Ampliar el catálogo sin acoplar proyectos
+guide	references/extensions.md	3-9	Elegir dónde vive una práctica
+guide	references/extensions.md	10-15	Convertir experiencia en una regla
+guide	references/extensions.md	16-21	Añadir una skill propia
 guide	references/lifecycle.md	1-53	Development lifecycle
 guide	references/lifecycle.md	7-12	1. Define the outcome
 guide	references/lifecycle.md	13-36	2. Establish the baseline
