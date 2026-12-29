@@ -1,5 +1,5 @@
 ---
-name: harnessia-practice
+name: praxia-practice
 description: Turn a verified lesson into a reusable, project-independent engineering practice.
 disable-model-invocation: true
 argument-hint: "[lesson, evidence, limits]"

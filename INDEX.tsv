@@ -1,5 +1,5 @@
 kind	path	lines	topic
-readme	README.md	1-135	Harnessia Skills
+readme	README.md	1-135	Praxia
 readme	README.md	5-22	Primer uso
 readme	README.md	23-38	Configurar preferencias
 readme	README.md	39-84	Instalación
@@ -10,19 +10,19 @@ readme	README.md	85-97	Índice para consultas puntuales
 readme	README.md	98-111	Cómo se organiza
 readme	README.md	112-124	Mejorar código y combinar capacidades
 readme	README.md	125-135	Roles y prácticas opcionales
-skill	skills/harnessia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
-skill	skills/harnessia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
-skill	skills/harnessia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
-skill	skills/harnessia-practice/SKILL.md	-	Turn a verified lesson into a reusable, project-independent engineering practice.
-skill	skills/harnessia-setup/SKILL.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
-command	adapters/opencode/harnessia-develop-high.md	-	Deep development, architecture, migration or audit with risk and release evidence.
-command	adapters/opencode/harnessia-develop-low.md	-	Focused development, fix or review. Minimal context and a short result.
-command	adapters/opencode/harnessia-develop-mid.md	-	Develop a feature, fix or review across a module and its direct consumers.
-command	adapters/opencode/harnessia-practice.md	-	Turn a verified lesson into a reusable, project-independent engineering practice.
-command	adapters/opencode/harnessia-setup.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
-agent	agents/harnessia-developer.md	-	Implement a bounded behavior change and verify it against explicit acceptance criteria.
-agent	agents/harnessia-orchestrator.md	-	Coordinate a scoped change, select relevant expertise and verify delivery against the request.
-agent	agents/harnessia-reviewer.md	-	Independently inspect requirements, code and tests for defects and regressions without making changes.
+skill	skills/praxia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
+skill	skills/praxia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
+skill	skills/praxia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
+skill	skills/praxia-practice/SKILL.md	-	Turn a verified lesson into a reusable, project-independent engineering practice.
+skill	skills/praxia-setup/SKILL.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
+command	adapters/opencode/praxia-develop-high.md	-	Deep development, architecture, migration or audit with risk and release evidence.
+command	adapters/opencode/praxia-develop-low.md	-	Focused development, fix or review. Minimal context and a short result.
+command	adapters/opencode/praxia-develop-mid.md	-	Develop a feature, fix or review across a module and its direct consumers.
+command	adapters/opencode/praxia-practice.md	-	Turn a verified lesson into a reusable, project-independent engineering practice.
+command	adapters/opencode/praxia-setup.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
+agent	agents/praxia-developer.md	-	Implement a bounded behavior change and verify it against explicit acceptance criteria.
+agent	agents/praxia-orchestrator.md	-	Coordinate a scoped change, select relevant expertise and verify delivery against the request.
+agent	agents/praxia-reviewer.md	-	Independently inspect requirements, code and tests for defects and regressions without making changes.
 guide	references/architecture/cqrs.md	1-27	CQRS, eventos y auditoría
 guide	references/architecture/cqrs.md	5-15	Determinar la fuente de verdad
 guide	references/architecture/cqrs.md	16-24	Ejemplo: estado actual con eventos

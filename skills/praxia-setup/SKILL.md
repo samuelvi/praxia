@@ -1,5 +1,5 @@
 ---
-name: harnessia-setup
+name: praxia-setup
 description: Choose skill sources, models and reasoning by topic through a guided project interview.
 disable-model-invocation: true
 argument-hint: "[scope, topics or changes to existing preferences]"
@@ -9,7 +9,7 @@ Run only on explicit request. Interview the user in their language. Configure pr
 
 ## Inspect before asking
 
-Target only `.harnessia-skills/PREFERENCES.md` under the standalone project root or the owning Space root, even for linked checkouts. Use the owning Instance root only on explicit request for shared defaults. Ask when scope is ambiguous. Read project rules and, in a Space, inherited instructions and `SPACE.md` as constraints. Never edit them, the skill distribution or generated files.
+Target only `.praxia/PREFERENCES.md` under the standalone project root or the owning Space root, even for linked checkouts. Use the owning Instance root only on explicit request for shared defaults. Ask when scope is ambiguous. Read project rules and, in a Space, inherited instructions and `SPACE.md` as constraints. Never edit them, the skill distribution or generated files.
 
 Check the target directory and file before reading or writing. Reject symlinks, wrong file types and paths escaping the chosen root. Inspect relevant existing topics and defaults. If earlier preferences appear in maintained instructions, flag conflicts rather than silently copying or overriding them.
 

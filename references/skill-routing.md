@@ -19,9 +19,9 @@ No generes un documento por cada fila. Contesta en el idioma del usuario. Si una
 
 ## Preferencias por tema
 
-Busca solo `.harnessia-skills/PREFERENCES.md` en la raíz del proyecto independiente. En Harnessia usa la raíz del Space, incluso si trabajas en un repositorio enlazado, y los valores comunes de su instancia si existen. No recorras directorios superiores ni cargues otros archivos de la carpeta. Rechaza enlaces simbólicos en la carpeta o el archivo. Si no hay preferencias, conserva los ajustes del cliente y descubre por capacidad.
+Busca solo `.praxia/PREFERENCES.md` en la raíz del proyecto independiente. En Harnessia usa la raíz del Space, incluso si trabajas en un repositorio enlazado, y los valores comunes de su instancia si existen. No recorras directorios superiores ni cargues otros archivos de la carpeta. Rechaza enlaces simbólicos en la carpeta o el archivo. Si no hay preferencias, conserva los ajustes del cliente y descubre por capacidad.
 
-Ejemplo ficticio de `/harnessia-setup`:
+Ejemplo ficticio de `/praxia-setup`:
 
 ```markdown
 # Preferences

@@ -8,13 +8,13 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1]
 MODES = ("low", "mid", "high")
-AGENTS = ("harnessia-orchestrator", "harnessia-developer", "harnessia-reviewer")
+AGENTS = ("praxia-orchestrator", "praxia-developer", "praxia-reviewer")
 
 
 def links(project, client, extras=(), agents=False):
-    defaults = [f"harnessia-develop-{mode}" for mode in MODES]
+    defaults = [f"praxia-develop-{mode}" for mode in MODES]
     for name in dict.fromkeys([*defaults, *extras]):
-        if not re.fullmatch(r"harnessia-[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+        if not re.fullmatch(r"praxia-[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
             raise SystemExit(f"Invalid skill ID: {name}")
         skill = SOURCE / "skills" / name
         if not (skill / "SKILL.md").is_file():
@@ -32,7 +32,7 @@ def links(project, client, extras=(), agents=False):
             if client in ("opencode", "both"):
                 agent = SOURCE / "agents" / f"{name}.md"
                 yield project / ".opencode/agents" / agent.name, agent
-            if client in ("claude", "both") and name != "harnessia-orchestrator":
+            if client in ("claude", "both") and name != "praxia-orchestrator":
                 agent = SOURCE / "adapters/claude" / f"{name}.md"
                 yield project / ".claude/agents" / agent.name, agent
 

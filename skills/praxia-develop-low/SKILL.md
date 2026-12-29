@@ -1,5 +1,5 @@
 ---
-name: harnessia-develop-low
+name: praxia-develop-low
 description: "Focused development, fix or review. Minimal context and a short result."
 disable-model-invocation: true
 argument-hint: "[task, target, constraints]"
@@ -15,7 +15,7 @@ argument-hint: "[task, target, constraints]"
 
 Run only on explicit invocation for this task. Follow project rules, use the user's language and stay in this mode and session. Resolve links from the real directory of this SKILL.md after following symlinks, never from the working directory.
 
-If `.harnessia-skills/PREFERENCES.md` exists at the project root (managed: Space or owning Instance), apply [topic preferences](../../references/skill-routing.md#preferencias-por-tema) for each relevant phase.
+If `.praxia/PREFERENCES.md` exists at the project root (managed: Space or owning Instance), apply [topic preferences](../../references/skill-routing.md#preferencias-por-tema) for each relevant phase.
 
 1. Define one observable outcome. With no arguments, review staged, unstaged and relevant untracked changes in the active project. Ask if the target is empty or unclear. Plans, investigations and reviews are read-only.
 2. Inspect the target, nearby equivalents and affected callers. Check Git state before edits. Preserve others' work. For bugs, reproduce if safe, trace the cause and check equivalent paths. Never mask a required value or failure with a default.

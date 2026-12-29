@@ -1,5 +1,5 @@
 ---
-name: harnessia-develop-mid
+name: praxia-develop-mid
 description: "Develop a feature, fix or review across a module and its direct consumers."
 disable-model-invocation: true
 argument-hint: "[task, target, constraints]"
@@ -19,4 +19,4 @@ Trace a representative input and a significant failure through the module. Ident
 
 Report the outcome, key decision, verification and outstanding risks concisely. Cite affected files or contracts; include reproduction evidence for defects. Skip routine logs and empty sections. Do not escalate to another mode.
 
-Optional roles: `harnessia-orchestrator` coordinates, `harnessia-developer` implements, `harnessia-reviewer` inspects a supplied diff. Delegate only on explicit request. This mode works without them.
+Optional roles: `praxia-orchestrator` coordinates, `praxia-developer` implements, `praxia-reviewer` inspects a supplied diff. Delegate only on explicit request. This mode works without them.

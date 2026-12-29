@@ -50,9 +50,9 @@ def build():
     docs = {path: (kind, (SOURCE / path).read_text(encoding="utf-8"))
             for path, kind in documents()}
     names = {path.parent.name for path, (kind, _) in docs.items() if kind == "skill"}
-    require({f"harnessia-develop-{mode}" for mode in MODES} <= names, "Missing development mode")
+    require({f"praxia-develop-{mode}" for mode in MODES} <= names, "Missing development mode")
     for name in names:
-        require(len(name) <= 64 and re.fullmatch(r"harnessia-[a-z0-9]+(?:-[a-z0-9]+)*", name),
+        require(len(name) <= 64 and re.fullmatch(r"praxia-[a-z0-9]+(?:-[a-z0-9]+)*", name),
                 f"Invalid skill ID: {name}")
     for kind, expected in (
         ("agent", {Path("agents") / f"{name}.md" for name in AGENTS}),
@@ -74,7 +74,7 @@ def build():
                         f"{path}: incorrect ID or invocation policy")
                 require(f"`/{name}`" in docs[Path("README.md")][1], f"{name}: missing README entry")
             elif kind == "agent":
-                mode = "primary" if name == "harnessia-orchestrator" else "subagent"
+                mode = "primary" if name == "praxia-orchestrator" else "subagent"
                 require(field(text, "mode", path) == mode, f"{path}: incorrect role")
             else:
                 skill = Path("skills") / name / "SKILL.md"
@@ -123,8 +123,8 @@ if __name__ == "__main__":
     options = parser.parse_args()
     content = build().encode()
     sync(INDEX, content, options.check)
-    for name, tools in (("harnessia-developer", "disallowedTools: Agent, Task"),
-                        ("harnessia-reviewer", "tools: Read, Glob, Grep")):
+    for name, tools in (("praxia-developer", "disallowedTools: Agent, Task"),
+                        ("praxia-reviewer", "tools: Read, Glob, Grep")):
         path = SOURCE / "agents" / f"{name}.md"
         text = path.read_text(encoding="utf-8")
         body = text.split("\n---\n", 1)[1]

@@ -2,7 +2,7 @@
 
 Follow host rules, project vocabulary and the user's language. Run only requested stages. Mode sets depth, not permissions. Brevity never removes checks. Keep the current session and mode unless explicitly asked otherwise.
 
-Before planning and when topics change, apply [topic preferences](skill-routing.md#preferencias-por-tema) if `.harnessia-skills/PREFERENCES.md` exists at the project root (managed: Space or owning Instance). Otherwise proceed without setup.
+Before planning and when topics change, apply [topic preferences](skill-routing.md#preferencias-por-tema) if `.praxia/PREFERENCES.md` exists at the project root (managed: Space or owning Instance). Otherwise proceed without setup.
 
 ## 1. Define the outcome
 

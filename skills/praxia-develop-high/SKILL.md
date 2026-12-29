@@ -1,5 +1,5 @@
 ---
-name: harnessia-develop-high
+name: praxia-develop-high
 description: "Deep development, architecture, migration or audit with risk and release evidence."
 disable-model-invocation: true
 argument-hint: "[task, target, constraints]"
@@ -21,4 +21,4 @@ For each material requirement, connect the expected outcome to its contract, imp
 
 Report decisions and blockers first, then evidence by risk, uncovered cases and any rollout, monitoring or rollback requirements. Distinguish proposed, implemented and verified behavior. Summarize repetitive evidence once. Do not create a report file, dispatch agents or execute a release just because this mode is deep.
 
-Optional roles: `harnessia-orchestrator` coordinates, `harnessia-developer` implements, `harnessia-reviewer` inspects a supplied diff. Delegate only on explicit request. This mode works without them.
+Optional roles: `praxia-orchestrator` coordinates, `praxia-developer` implements, `praxia-reviewer` inspects a supplied diff. Delegate only on explicit request. This mode works without them.

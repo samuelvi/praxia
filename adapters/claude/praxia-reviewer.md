@@ -1,5 +1,5 @@
 ---
-name: harnessia-reviewer
+name: praxia-reviewer
 description: "Independently inspect requirements, code and tests for defects and regressions without making changes."
 tools: Read, Glob, Grep
 ---

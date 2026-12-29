@@ -15,7 +15,7 @@ Para registrar una lección, indica cuándo se aplica, cuándo no, qué hacer, q
 
 ## Añadir una skill propia
 
-1. Elige un ID único en minúsculas con prefijo `harnessia-`. Crea `skills/<id>/SKILL.md` con `name` igual al ID, `description` de una línea y `disable-model-invocation: true`. Describe la entrada, los límites y la condición de cierre. Usa enlaces relativos desde el archivo real.
-2. Crea `adapters/opencode/<id>.md` siguiendo el [adaptador de ejemplo](../adapters/opencode/harnessia-practice.md). Repite la descripción exacta y pasa `$ARGUMENTS` una sola vez. Claude Code usa la skill directamente.
+1. Elige un ID único en minúsculas con prefijo `praxia-`. Crea `skills/<id>/SKILL.md` con `name` igual al ID, `description` de una línea y `disable-model-invocation: true`. Describe la entrada, los límites y la condición de cierre. Usa enlaces relativos desde el archivo real.
+2. Crea `adapters/opencode/<id>.md` siguiendo el [adaptador de ejemplo](../adapters/opencode/praxia-practice.md). Repite la descripción exacta y pasa `$ARGUMENTS` una sola vez. Claude Code usa la skill directamente.
 3. Añade el comando entre acentos graves al README. Regenera el catálogo y comprueba los enlaces. Prueba un caso aplicable y otro en que la skill deba abstenerse.
 4. En un Space, selecciona explícitamente la nueva ruta. En una instalación independiente usa `--skill <id>`. Añadir un archivo al catálogo no lo activa en todos los proyectos.
