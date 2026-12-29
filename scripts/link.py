@@ -1,17 +1,21 @@
-"""Link the three manual skills into a standalone project, without global changes."""
+"""Link the manual modes and selected extras into one standalone project."""
 
 import argparse
 import os
+import re
 from pathlib import Path
 
 
 SOURCE = Path(__file__).resolve().parents[1]
 MODES = ("low", "mid", "high")
+AGENTS = ("harnessia-orchestrator", "harnessia-developer", "harnessia-reviewer")
 
 
-def links(project, client):
-    for mode in MODES:
-        name = f"harnessia-develop-{mode}"
+def links(project, client, extras=(), agents=False):
+    defaults = [f"harnessia-develop-{mode}" for mode in MODES]
+    for name in dict.fromkeys([*defaults, *extras]):
+        if not re.fullmatch(r"harnessia-[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+            raise SystemExit(f"Invalid skill ID: {name}")
         skill = SOURCE / "skills" / name
         if not (skill / "SKILL.md").is_file():
             raise SystemExit(f"Missing skill: {skill}")
@@ -23,6 +27,14 @@ def links(project, client):
             if not command.is_file():
                 raise SystemExit(f"Missing command: {command}")
             yield project / ".opencode/commands" / command.name, command
+    if agents:
+        for name in AGENTS:
+            if client in ("opencode", "both"):
+                agent = SOURCE / "agents" / f"{name}.md"
+                yield project / ".opencode/agents" / agent.name, agent
+            if client in ("claude", "both") and name != "harnessia-orchestrator":
+                agent = SOURCE / "adapters/claude" / f"{name}.md"
+                yield project / ".claude/agents" / agent.name, agent
 
 
 def main():
@@ -30,6 +42,8 @@ def main():
     parser.add_argument("action", choices=("link", "check", "unlink"))
     parser.add_argument("project", type=Path, help="Existing project root")
     parser.add_argument("--client", choices=("opencode", "claude", "both"), required=True)
+    parser.add_argument("--skill", action="append", default=[], help="Additional manual skill ID (repeatable)")
+    parser.add_argument("--agents", action="store_true", help="Include optional specialist roles")
     args = parser.parse_args()
     project = args.project.expanduser().resolve(strict=True)
     if not project.is_dir() or project.is_relative_to(SOURCE):
@@ -38,7 +52,9 @@ def main():
         parser.error("Use the Space's capability selection and preparation instead")
 
     pending = []
-    for target, source in links(project, args.client):
+    for target, source in links(project, args.client, args.skill, args.agents):
+        if not source.exists() or not source.resolve().is_relative_to(SOURCE):
+            parser.error(f"Missing or external source: {source}")
         for directory in (target.parent.parent, target.parent):
             if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
                 parser.error(f"Unsafe directory: {directory}")

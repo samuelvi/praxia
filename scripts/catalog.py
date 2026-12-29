@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from link import MODES, SOURCE
+from link import AGENTS, MODES, SOURCE
 
 
 INDEX = SOURCE / "INDEX.tsv"
@@ -28,7 +28,7 @@ def field(text, key, path):
 
 def documents():
     yield Path("README.md"), "readme"
-    for folder, kind in (("skills", "skill"), ("adapters/opencode", "command"),
+    for folder, kind in (("skills", "skill"), ("adapters/opencode", "command"), ("agents", "agent"),
                          ("references", "guide"), ("templates", "template")):
         for path in sorted((SOURCE / folder).rglob("*.md")):
             yield path.relative_to(SOURCE), kind
@@ -49,8 +49,13 @@ def sections(text):
 def build():
     docs = {path: (kind, (SOURCE / path).read_text(encoding="utf-8"))
             for path, kind in documents()}
-    names = {f"harnessia-develop-{mode}" for mode in MODES}
+    names = {path.parent.name for path, (kind, _) in docs.items() if kind == "skill"}
+    require({f"harnessia-develop-{mode}" for mode in MODES} <= names, "Missing development mode")
+    for name in names:
+        require(len(name) <= 64 and re.fullmatch(r"harnessia-[a-z0-9]+(?:-[a-z0-9]+)*", name),
+                f"Invalid skill ID: {name}")
     for kind, expected in (
+        ("agent", {Path("agents") / f"{name}.md" for name in AGENTS}),
         ("skill", {Path("skills") / name / "SKILL.md" for name in names}),
         ("command", {Path("adapters/opencode") / f"{name}.md" for name in names}),
     ):
@@ -60,7 +65,7 @@ def build():
     rows = ["kind\tpath\tlines\ttopic"]
     anchors = {}
     for path, (kind, text) in docs.items():
-        if kind in ("skill", "command"):
+        if kind in ("skill", "command", "agent"):
             name = path.parent.name if kind == "skill" else path.stem
             description = field(text, "description", path)
             if kind == "skill":
@@ -68,6 +73,9 @@ def build():
                         field(text, "disable-model-invocation", path) == "true",
                         f"{path}: incorrect ID or invocation policy")
                 require(f"`/{name}`" in docs[Path("README.md")][1], f"{name}: missing README entry")
+            elif kind == "agent":
+                mode = "primary" if name == "harnessia-orchestrator" else "subagent"
+                require(field(text, "mode", path) == mode, f"{path}: incorrect role")
             else:
                 skill = Path("skills") / name / "SKILL.md"
                 require(description == field(docs[skill][1], "description", skill),
@@ -101,14 +109,26 @@ def build():
     return "\n".join(rows) + "\n"
 
 
+def sync(target, content, check):
+    if target.is_file() and target.read_bytes() == content:
+        return
+    require(not check, f"Stale {target.name}: run python3 -B scripts/catalog.py")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(content)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Validate without writing")
     options = parser.parse_args()
     content = build().encode()
-    if options.check:
-        require(INDEX.is_file() and INDEX.read_bytes() == content,
-                "Stale INDEX.tsv: run python3 -B scripts/catalog.py")
-    elif not INDEX.exists() or INDEX.read_bytes() != content:
-        INDEX.write_bytes(content)
+    sync(INDEX, content, options.check)
+    for name, tools in (("harnessia-developer", "disallowedTools: Agent, Task"),
+                        ("harnessia-reviewer", "tools: Read, Glob, Grep")):
+        path = SOURCE / "agents" / f"{name}.md"
+        text = path.read_text(encoding="utf-8")
+        body = text.split("\n---\n", 1)[1]
+        description = json.dumps(field(text, "description", path))
+        adapter = f"---\nname: {name}\ndescription: {description}\n{tools}\n---\n{body}"
+        sync(SOURCE / "adapters/claude" / path.name, adapter.encode(), options.check)
     print(f"INDEX.tsv: {len(content.splitlines()) - 1} entries OK")

@@ -15,6 +15,9 @@ skill	skills/harnessia-develop-mid/SKILL.md	-	Develop a feature, fix or review a
 command	adapters/opencode/harnessia-develop-high.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 command	adapters/opencode/harnessia-develop-low.md	-	Focused development, fix or review. Minimal context and a short result.
 command	adapters/opencode/harnessia-develop-mid.md	-	Develop a feature, fix or review across a module and its direct consumers.
+agent	agents/harnessia-developer.md	-	Implement a bounded behavior change and verify it against explicit acceptance criteria.
+agent	agents/harnessia-orchestrator.md	-	Coordinate a scoped change, select relevant expertise and verify delivery against the request.
+agent	agents/harnessia-reviewer.md	-	Independently inspect requirements, code and tests for defects and regressions without making changes.
 guide	references/architecture/cqrs.md	1-27	CQRS, eventos y auditoría
 guide	references/architecture/cqrs.md	5-15	Determinar la fuente de verdad
 guide	references/architecture/cqrs.md	16-24	Ejemplo: estado actual con eventos
