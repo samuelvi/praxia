@@ -36,6 +36,8 @@ En un proyecto independiente, la carpeta está en la raíz del proyecto. En Harn
 
 `SPACE.md` decide qué skills están habilitadas. Las preferencias indican cuáles consultar para cada tarea. Los modelos y niveles de razonamiento son recomendaciones para el cliente, no cambios automáticos. Los tres modos siguen funcionando sin configuración.
 
+**¿No sabes qué modelo o razonamiento elegir?** El [ejemplo de Atlas](examples/atlas.md) recorre la entrevista con tres preguntas y termina en una estrategia: qué modo, modelo y razonamiento usar en cada trabajo y qué hacer si un paso falla.
+
 ## Instalación
 
 Conserva el repositorio completo. Las referencias se resuelven desde la ubicación real de cada `SKILL.md`, después de seguir los enlaces simbólicos. Elige **una** vía por proyecto.
@@ -73,7 +75,7 @@ Usa `--client opencode` o `--client claude` para un solo cliente. Para incluir e
 python3 -B scripts/link.py unlink /ruta/al/proyecto --client both
 ```
 
-`unlink` retira los enlaces correspondientes a esta instalación. Los directorios quedan disponibles para otros usos. No publiques enlaces locales que el resto del equipo no pueda resolver.
+`unlink` retira los enlaces de los modos y de los extras que indiques. Si quedan otros de esta instalación, los enumera para que repitas la orden con `--skill` o `--agents`. Los directorios quedan disponibles para otros usos. No publiques enlaces locales que el resto del equipo no pueda resolver.
 
 ### Qué ve cada cliente
 
@@ -93,7 +95,9 @@ grep -iF 'accesibilidad' INDEX.tsv
 
 Lee solo el intervalo pertinente de la guía. Las filas de skills y comandos llevan `-` porque se invocan completos a través del cliente. El índice no se importa automáticamente ni sustituye las instrucciones obligatorias. Para un archivo conocido, ve directamente al archivo. Para relaciones entre módulos, el agente puede consultar un grafo existente del proyecto, si está disponible. No se requiere Graphify.
 
-Al modificar las guías, ejecuta `python3 -B scripts/catalog.py` y revisa el cambio en `INDEX.tsv`. Con `python3 -B scripts/catalog.py --check` verificas sin escribir las rutas y anclas locales, los tres modos manuales, sus adaptadores y la vigencia del índice. Usa Python 3.9 o posterior. El índice incluye solo documentación de esta distribución, no el código ni los datos del proyecto que la utiliza.
+Al modificar las guías, ejecuta `python3 -B scripts/catalog.py` y revisa el cambio en `INDEX.tsv`. Con `python3 -B scripts/catalog.py --check` verificas sin escribir las rutas y anclas locales, los tres modos manuales y sus reglas de credenciales, los adaptadores y la vigencia del índice. Usa Python 3.9 o posterior. El índice incluye solo documentación de esta distribución, no el código ni los datos del proyecto que la utiliza.
+
+Si cambias `scripts/`, ejecuta también `python3 -B -m unittest discover -s tests`. Las pruebas trabajan sobre copias temporales y no tocan tus proyectos.
 
 ## Cómo se organiza
 
@@ -105,7 +109,7 @@ Al modificar las guías, ejecuta `python3 -B scripts/catalog.py` y revisa el cam
 | Diseñar interfaces | [Dirección visual](references/design/direction.md) · [Maquetación y accesibilidad](references/design/layout.md) · [Diagramas](references/design/diagrams.md) |
 | Mejorar la implementación | [Calidad y estándares por lenguaje](references/quality.md) · [Problemas de diseño](references/code-smells.md) · [Diagnóstico](references/debugging.md) |
 | Validar resultados | [Pruebas](references/testing.md) · [Revisión funcional y técnica](references/review.md) |
-| Consultar ejemplos y fuentes | [Plantillas](templates/README.md) · [Autores y bibliografía](references/bibliography.md) |
+| Consultar ejemplos y fuentes | [Atlas: modelos y estrategia](examples/atlas.md) · [Plantillas](templates/README.md) · [Autores y bibliografía](references/bibliography.md) |
 
 Las guías son referencias, no comandos adicionales. Las plantillas de caso de uso, API, evento e interfaz comparten un ejemplo de reserva de plazas. Para observar confirmación, reintento, conflicto y reconstrucción, ejecuta `python3 -B examples/capacity.py` desde este repositorio. El [ejemplo](examples/capacity.py) conserva un único flujo en memoria y no necesita una base de datos.
 
@@ -133,3 +137,7 @@ Ejemplo para el coordinador: «Corrige el error de redondeo. Delega la implement
 Para habilitar `/praxia-practice`, selecciona `skills/praxia-practice` en el Space o añade `--skill praxia-practice` a los tres comandos de enlace.
 
 Una autorrevisión no sustituye una revisión independiente. Consulta las [reglas de delegación](references/skill-routing.md#agentes).
+
+## Licencia
+
+[MIT](LICENSE). Las fuentes citadas en la [bibliografía](references/bibliography.md) conservan sus propias licencias.

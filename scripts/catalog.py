@@ -29,9 +29,15 @@ def field(text, key, path):
 def documents():
     yield Path("README.md"), "readme"
     for folder, kind in (("skills", "skill"), ("adapters/opencode", "command"), ("agents", "agent"),
-                         ("references", "guide"), ("templates", "template")):
+                         ("references", "guide"), ("templates", "template"), ("examples", "example")):
         for path in sorted((SOURCE / folder).rglob("*.md")):
             yield path.relative_to(SOURCE), kind
+
+
+def credential_rules(text, path):
+    match = re.search(r"^\*\*Mandatory credential protection.*\n\n(?:- .+\n)+", text, re.MULTILINE)
+    require(match, f"{path}: missing credential protection")
+    return match[0]
 
 
 def sections(text):
@@ -51,6 +57,9 @@ def build():
             for path, kind in documents()}
     names = {path.parent.name for path, (kind, _) in docs.items() if kind == "skill"}
     require({f"praxia-develop-{mode}" for mode in MODES} <= names, "Missing development mode")
+    modes = [Path("skills") / f"praxia-develop-{mode}" / "SKILL.md" for mode in MODES]
+    require(len({credential_rules(docs[path][1], path) for path in modes}) == 1,
+            "The credential protection rules must be identical in every development mode")
     for name in names:
         require(len(name) <= 64 and re.fullmatch(r"praxia-[a-z0-9]+(?:-[a-z0-9]+)*", name),
                 f"Invalid skill ID: {name}")
@@ -97,7 +106,7 @@ def build():
             rows.append(f"{kind}\t{path.as_posix()}\t{start}-{end}\t{title}")
 
     for path, (_, text) in docs.items():
-        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+        for link in re.findall(r"""\]\(([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\)""", text):
             if link.startswith(("https://", "http://")):
                 continue
             dest, _, anchor = unquote(link).partition("#")

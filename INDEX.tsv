@@ -1,15 +1,16 @@
 kind	path	lines	topic
-readme	README.md	1-135	Praxia
+readme	README.md	1-143	Praxia
 readme	README.md	5-22	Primer uso
-readme	README.md	23-38	Configurar preferencias
-readme	README.md	39-84	Instalación
-readme	README.md	43-60	Space gestionado por Harnessia
-readme	README.md	61-77	Proyecto independiente
-readme	README.md	78-84	Qué ve cada cliente
-readme	README.md	85-97	Índice para consultas puntuales
-readme	README.md	98-111	Cómo se organiza
-readme	README.md	112-124	Mejorar código y combinar capacidades
-readme	README.md	125-135	Roles y prácticas opcionales
+readme	README.md	23-40	Configurar preferencias
+readme	README.md	41-86	Instalación
+readme	README.md	45-62	Space gestionado por Harnessia
+readme	README.md	63-79	Proyecto independiente
+readme	README.md	80-86	Qué ve cada cliente
+readme	README.md	87-101	Índice para consultas puntuales
+readme	README.md	102-115	Cómo se organiza
+readme	README.md	116-128	Mejorar código y combinar capacidades
+readme	README.md	129-140	Roles y prácticas opcionales
+readme	README.md	141-143	Licencia
 skill	skills/praxia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 skill	skills/praxia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
 skill	skills/praxia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
@@ -110,3 +111,16 @@ template	templates/api-operation.md	1-21	Operación de API: [nombre]
 template	templates/event.md	1-24	Evento: [hecho en pasado]
 template	templates/interface.md	1-10	Interfaz: [tarea principal]
 template	templates/use-case.md	1-11	Caso de uso: [intención]
+example	examples/atlas.md	1-122	Atlas: de tres preguntas a una estrategia
+example	examples/atlas.md	5-14	Situación
+example	examples/atlas.md	15-42	La entrevista
+example	examples/atlas.md	19-26	Pregunta 1: ¿qué temas configuramos?
+example	examples/atlas.md	27-34	Pregunta 2: ¿qué fuentes usamos en cada tema?
+example	examples/atlas.md	35-42	Pregunta 3: ¿qué priorizas en cada tema: coste, rapidez o fiabilidad?
+example	examples/atlas.md	43-116	Conclusión
+example	examples/atlas.md	45-57	Qué modelo y razonamiento usar
+example	examples/atlas.md	58-86	Preferencias resultantes
+example	examples/atlas.md	87-99	Estrategia para el fallo grave
+example	examples/atlas.md	100-110	Qué hacer si un paso falla
+example	examples/atlas.md	111-116	Límites
+example	examples/atlas.md	117-122	Aplícalo a tu proyecto

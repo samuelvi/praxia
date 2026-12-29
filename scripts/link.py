@@ -3,6 +3,7 @@
 import argparse
 import os
 import re
+import sys
 from pathlib import Path
 
 
@@ -37,6 +38,18 @@ def links(project, client, extras=(), agents=False):
                 yield project / ".claude/agents" / agent.name, agent
 
 
+def remaining(project, client):
+    """Links to this installation still present in the selected client's directories."""
+    folders = {"claude": (".claude/skills", ".claude/agents"),
+               "opencode": (".opencode/skills", ".opencode/commands", ".opencode/agents")}
+    for name in folders if client == "both" else (client,):
+        for folder in folders[name]:
+            directory = project / folder
+            if directory.is_dir():
+                yield from (path for path in sorted(directory.iterdir())
+                            if path.is_symlink() and path.resolve().is_relative_to(SOURCE))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("link", "check", "unlink"))
@@ -45,9 +58,9 @@ def main():
     parser.add_argument("--skill", action="append", default=[], help="Additional manual skill ID (repeatable)")
     parser.add_argument("--agents", action="store_true", help="Include optional specialist roles")
     args = parser.parse_args()
-    project = args.project.expanduser().resolve(strict=True)
+    project = args.project.expanduser().resolve()
     if not project.is_dir() or project.is_relative_to(SOURCE):
-        parser.error("Choose an existing project outside the skills repository")
+        parser.error("Choose an existing project directory outside the Praxia repository")
     if (project / "SPACE.md").exists():
         parser.error("Use the Space's capability selection and preparation instead")
 
@@ -81,6 +94,9 @@ def main():
         elif target.is_symlink() and os.readlink(target) == relative:
             target.unlink()
     print(f"{args.client}: {args.action} OK ({len(pending)} links changed)")
+    if args.action == "unlink" and (left := list(remaining(project, args.client))):
+        print("Links still present. Repeat unlink with the --skill and --agents options used to create them:",
+              *(f"  {path.relative_to(project)}" for path in left), sep="\n", file=sys.stderr)
 
 
 if __name__ == "__main__":
