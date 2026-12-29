@@ -1,6 +1,6 @@
 # Harnessia Skills
 
-Tres modos manuales para diseñar, implementar, probar y revisar software con OpenCode o Claude Code. Elige un modo y describe el resultado que necesitas. El agente usa las convenciones del proyecto y consulta solo las guías pertinentes. No necesitas instalar otros catálogos ni configurar agentes adicionales.
+Una colección portátil de flujos para programar, revisar y mejorar código existente. Tus comandos marcan el alcance. El agente usa las convenciones del proyecto y busca ayuda especializada entre las skills que ofrece el cliente.
 
 ## Primer uso
 
@@ -12,11 +12,27 @@ Abre el proyecto o el Space configurado y escribe **un comando por tarea** en el
 | [`/harnessia-develop-mid`](skills/harnessia-develop-mid/SKILL.md) | Caso de uso, módulo y consumidores directos | `/harnessia-develop-mid corrige la reserva duplicada y prueba el reintento` |
 | [`/harnessia-develop-high`](skills/harnessia-develop-high/SKILL.md) | Decisiones de arquitectura, dependencias indirectas y riesgos | `/harnessia-develop-high diseña la migración del historial y su reversión, sin modificar archivos` |
 
-Empieza por `mid` si el cambio recorre un módulo. El modo determina la profundidad, no los permisos. Sin argumentos se revisa el diff local sin editar. Si hay varios proyectos, indica cuál. Las revisiones, los análisis y los planes son de solo lectura. Ningún modo se hereda de la tarea anterior.
+Empieza por `mid` si el cambio recorre un módulo. El modo determina la profundidad, no los permisos. **«Revisa»** pide una revisión sin editar. Sin argumentos se revisa el diff local. **«Mejora»** pide aplicar y verificar cambios sobre el objetivo indicado. Si hay varios proyectos, indica cuál. Los análisis y planes son de solo lectura. Ningún modo se hereda de la tarea anterior.
 
 Puedes combinar filtros: `solo PHP`, `solo producción`, `solo documentación`, `sin modificar archivos`. Pide por separado acciones como crear un commit, publicar o desplegar. Los planes se presentan en el chat; los borradores, comprobaciones puntuales y resultados provisionales siguen las [reglas de temporales](references/testing.md#comprobaciones-efímeras).
 
 **Protección de credenciales obligatoria en los tres modos.** El agente no debe pedir secretos por chat ni exponer sus valores. Solo puede acceder a archivos de credenciales cuando sea necesario y tenga autorización explícita. Debe ocultar los valores con `<REDACTED>` antes de mostrar o guardar cualquier salida y [detener la entrega](references/review.md#cierre) si sospecha una filtración. Estas instrucciones guían al agente; no instalan un detector de secretos ni un bloqueo automático en Git.
+
+## Configurar preferencias
+
+Ejecuta [`/harnessia-setup`](skills/harnessia-setup/SKILL.md) en el proyecto donde vayas a trabajar. Es opcional. Puedes empezar sin argumentos o delimitar la entrevista:
+
+```text
+/harnessia-setup --preview
+/harnessia-setup combina las guías de equipo y las mías para desarrollo. Para pruebas funcionales prioriza mis skills. Propón modelo y razonamiento por tema.
+/harnessia-setup revisa solo mis preferencias de pruebas funcionales
+```
+
+El asistente pregunta de una en una y muestra el cambio antes de guardarlo. `--preview` no escribe nada. Al confirmar por primera vez, crea `.harnessia-skills/PREFERENCES.md`. Los siguientes guardados actualizan solo los temas elegidos. El asistente no modifica `INSTRUCTIONS.md` ni `SPACE.md`.
+
+En un proyecto independiente, la carpeta está en la raíz del proyecto. En Harnessia está en la raíz del Space, incluso para repositorios enlazados. Puedes definir excepciones por proyecto y pedir valores comunes en la raíz de la instancia. Consulta el [ejemplo y las prioridades](references/skill-routing.md#preferencias-por-tema).
+
+`SPACE.md` decide qué skills están habilitadas. Las preferencias indican cuáles consultar para cada tarea. Los modelos y niveles de razonamiento son recomendaciones para el cliente, no cambios automáticos. Los tres modos siguen funcionando sin configuración.
 
 ## Instalación
 
@@ -38,6 +54,8 @@ skills:
 
 Prepara el Space según el procedimiento de su instancia. No edites las proyecciones generadas. Para una instancia registrada, el comando desde `Core/` es `make prepare INSTANCE=<id> SPACE=<space-id>`. Comprueba los tres IDs en ambos clientes y revisa los avisos de capacidades asociadas. Para actualizar, revisa los cambios antes de sustituir la revisión fijada y vuelve a comprobar los consumidores.
 
+Para habilitar el asistente, añade `skills/harnessia-setup` de la misma Source a la lista antes de preparar el Space. Si falta una especialista, usa el curador de Harnessia (`make space-configure INSTANCE=<id> SPACE=<space-id>`) para revisar la selección.
+
 ### Proyecto independiente
 
 Requiere Python 3.10+ y un sistema que admita enlaces simbólicos. Desde la raíz de **este repositorio**, indica la carpeta existente del proyecto. Una ruta relativa de la línea de comandos se interpreta desde el directorio de ejecución.
@@ -47,7 +65,7 @@ python3 -B scripts/link.py link /ruta/al/proyecto --client both
 python3 -B scripts/link.py check /ruta/al/proyecto --client both
 ```
 
-Usa `--client opencode` o `--client claude` para un solo cliente. El [enlazador](scripts/link.py) crea enlaces relativos locales. Repetir `link` conserva los enlaces válidos y un destino ocupado por otro archivo bloquea la operación. `check` verifica los enlaces, no ejecuta el modelo. Antes de mover solo uno de los dos directorios, desvincula y vuelve a enlazar desde la nueva ubicación:
+Usa `--client opencode` o `--client claude` para un solo cliente. Para incluir el asistente añade `--skill harnessia-setup` a `link`, `check` y `unlink`. El [enlazador](scripts/link.py) crea enlaces relativos locales. Repetir `link` conserva los enlaces válidos y un destino ocupado por otro archivo bloquea la operación. `check` verifica los enlaces, no ejecuta el modelo. Antes de mover solo uno de los dos directorios, desvincula y vuelve a enlazar desde la nueva ubicación:
 
 ```sh
 python3 -B scripts/link.py unlink /ruta/al/proyecto --client both
@@ -89,19 +107,25 @@ Al modificar las guías, ejecuta `python3 -B scripts/catalog.py` y revisa el cam
 
 Las guías son referencias, no comandos adicionales. Las plantillas de caso de uso, API, evento e interfaz comparten un ejemplo de reserva de plazas. Para observar confirmación, reintento, conflicto y reconstrucción, ejecuta `python3 -B examples/capacity.py` desde este repositorio. El [ejemplo](examples/capacity.py) conserva un único flujo en memoria y no necesita una base de datos.
 
-## Combinar capacidades
+## Mejorar código y combinar capacidades
+
+Puedes usar el mismo modo antes y después de implementar. Por ejemplo, para inspeccionar primero y después aplicar solo una mejora:
 
 ```text
-/harnessia-develop-high modela el aforo con DDD y puertos y adaptadores. Compara auditoría SQL con Event Sourcing. Solo diseño.
-/harnessia-develop-mid implementa la consulta de disponibilidad. Solo PHP de producción. Ejecuta las pruebas existentes.
-/harnessia-develop-mid adapta la vista de reservas a ventanas estrechas. Comprueba teclado, errores y estados vacíos.
-/harnessia-develop-high revisa el contrato de eventos y explica con un diagrama qué ocurre al reintentar. Solo documentación.
+/harnessia-develop-mid revisa el diff de reservas. Busca reglas duplicadas y riesgos al reintentar.
+/harnessia-develop-mid mejora la validación de reservas. Unifica solo reglas equivalentes y comprueba que se mantienen los errores públicos.
 ```
 
-El agente principal conserva el objetivo. Si el proyecto ya dispone de una skill especializada, se puede pedir por nombre dentro del encargo. Por ejemplo: «Usa `frontend-design` si está seleccionada; conserva los componentes actuales». Los [catálogos opcionales](references/bibliography.md#catálogos-opcionales) no se instalan ni activan al enlazar este repositorio. Respeta las restricciones de invocación de cada skill.
+**Para añadir una skill externa**, selecciónala desde su fuente en `SPACE.md` y vuelve a preparar el Space. En un proyecto independiente, habilítala en el cliente. Comprueba que su descripción indica qué problema resuelve y cuándo usarla. No tienes que copiarla aquí, editar los comandos ni añadirla a `INDEX.tsv`.
 
-## Agentes
+El agente [elige por capacidad](references/skill-routing.md#especialistas-opcionales). Por ejemplo, tus [criterios de código limpio](references/quality.md#principios-de-desarrollo) exigen claridad. Una skill de refactorización puede aportar la técnica para simplificar una función. Si es manual, debes invocarla expresamente. Si el cliente no la ofrece, siguen vigentes los mismos criterios.
 
-Por defecto trabaja **un agente**. Primero revisa el resultado funcional y después la calidad técnica. Estas dos pasadas no constituyen una revisión independiente. El repositorio no instala agentes ni servidores MCP.
+## Roles opcionales
 
-Para una segunda opinión, si el cliente y el proyecto lo permiten, pide expresamente: «Usa un segundo agente de solo lectura para contrastar el diff con los requisitos. Devuelve hallazgos con archivo, impacto y evidencia». En OpenCode puedes mencionar un subagente configurado con `@`; en Claude Code puedes consultar los disponibles con `/agents` y solicitar uno por nombre. Si no está disponible, identifica la revisión como propia. Reserva el trabajo paralelo para tareas con límites independientes y un responsable de integración. Consulta las [reglas de delegación](references/skill-routing.md#agentes).
+Por defecto trabaja **un agente**. La profundidad no autoriza delegar. En OpenCode selecciona [harnessia-orchestrator](agents/harnessia-orchestrator.md) como principal. En Claude Code coordina la sesión principal. Ambos pueden encargar una implementación acotada a [harnessia-developer](agents/harnessia-developer.md) y una revisión independiente a [harnessia-reviewer](agents/harnessia-reviewer.md). El revisor solo lee y busca: entrégale requisitos y diff. Los agentes heredan el modelo salvo política local. Ningún proveedor es obligatorio.
+
+En un Space, `mid` y `high` declaran los roles asociados. Prepara el Space para materializarlos. En instalaciones independientes añade `--agents` a `link`, `check` y `unlink`. Los adaptadores de Claude se generan desde `agents/` con `scripts/catalog.py`.
+
+Ejemplo para el coordinador: «Corrige el error de redondeo. Delega la implementación y pide una revisión independiente del diff. No publiques cambios». El coordinador verifica los resultados; si falta un especialista debe indicar el límite.
+
+Una autorrevisión no sustituye una revisión independiente. Consulta las [reglas de delegación](references/skill-routing.md#agentes).

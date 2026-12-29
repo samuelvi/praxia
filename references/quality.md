@@ -4,7 +4,7 @@ Referencia bajo demanda de los tres modos de desarrollo. Consulta solo los apart
 
 ## Alcance
 
-Si el usuario pide una revisión, presenta los hallazgos sin modificar archivos. Si pide mejoras generales, aplica los seis apartados al objetivo indicado. Si concreta una tarea, limítate a ella. Combina los filtros expresados en lenguaje natural:
+Si el usuario pide una revisión, presenta los hallazgos sin modificar archivos. Si pide mejorar código existente, parte del diff o del componente indicado. Conserva su comportamiento salvo correcciones solicitadas. En una mejora general, usa los seis títulos como lista de comprobación y abre solo los apartados pertinentes. Si concreta una tarea, limítate a ella. Combina los filtros expresados en lenguaje natural:
 
 - **Solo un lenguaje**, por ejemplo «solo Go»: limita el análisis y las modificaciones al lenguaje indicado. Consulta otros archivos únicamente para verificar contratos y dependencias.
 - **Solo producción**: modifica exclusivamente código de producción. Omite los apartados 3 y 6. Conserva pruebas, datos y auxiliares, incluso en archivos mixtos. Ejecuta las pruebas existentes para validar el resultado.
@@ -14,7 +14,7 @@ Respeta los filtros también al formatear, regenerar archivos o aplicar correcci
 
 ## Principios de desarrollo
 
-Aplica estos criterios al diseñar, implementar y revisar, dentro del alcance solicitado. En una revisión, señala los problemas sin editar. No amplíes una tarea para hacer limpieza general.
+Aplica criterios de **código limpio (Clean Code)** al diseñar, implementar y revisar: nombres que expresen intención, responsabilidades claras y flujo fácil de seguir. Estos criterios se mantienen aunque no haya una skill especializada. En una revisión, señala los problemas sin editar. No amplíes una tarea para hacer limpieza general.
 
 - **Reutilización y DRY.** Antes de escribir código, busca coincidencias exactas, estructuras parecidas y reglas equivalentes con nombres distintos. Compara entradas, salidas, efectos y casos límite. Unifica solo la misma regla de negocio cuando deba evolucionar en conjunto. Prioriza soluciones del proyecto, la biblioteca estándar y dependencias ya disponibles.
 - **Simplicidad y KISS.** Reduce condiciones redundantes, anidamientos, estados intermedios y capas que solo reenvían llamadas. Evalúa la complejidad ciclomática (caminos de ejecución) y cognitiva (dificultad de seguir la lógica). Si el proyecto las mide, compara los valores antes y después. No ocultes complejidad repartiendo una regla entre funciones sin propósito claro.
@@ -30,7 +30,7 @@ Al terminar, comprueba que la simplificación conserva el comportamiento esperad
 
 1. Identifica el proyecto activo y su raíz según las instrucciones del entorno. Si usa Git, ejecuta `git status --short --branch` en el repositorio correspondiente. Respeta las restricciones de rama y conserva los cambios ajenos.
 2. Identifica los contratos públicos, las versiones soportadas y las comprobaciones pertinentes. Antes de editar, establece una referencia con esas comprobaciones para distinguir fallos previos de regresiones. En una revisión usa únicamente comprobaciones de lectura.
-3. Para una revisión de estructura que necesite más detalle, considera `clean-code` y su lista de revisión según las [reglas de selección](skill-routing.md#especialistas-opcionales). Si falta, aplica esta guía con las herramientas del proyecto.
+3. Prioriza un problema demostrado y define una señal de mejora. Por ejemplo, ante una función difícil de seguir, [busca por capacidad](skill-routing.md#especialistas-opcionales) una skill de refactorización que ayude a reducir el anidamiento sin alterar los resultados. Verifica cada cambio antes de continuar. Si no hay una mejora justificable, conserva el código.
 
 ## Estándares por lenguaje
 

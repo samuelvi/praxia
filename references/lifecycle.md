@@ -2,6 +2,8 @@
 
 Follow host rules, project vocabulary and the user's language. Run only requested stages. Mode sets depth, not permissions. Brevity never removes checks. Keep the current session and mode unless explicitly asked otherwise.
 
+Before planning and when topics change, apply [topic preferences](skill-routing.md#preferencias-por-tema) if `.harnessia-skills/PREFERENCES.md` exists at the project root (managed: Space or owning Instance). Otherwise proceed without setup.
+
 ## 1. Define the outcome
 
 - Establish current and target behavior, constraints, exclusions and acceptance evidence. For new projects identify supported environments and a minimal vertical slice. Separate facts from reversible assumptions. Ask only about material uncertainty.
@@ -16,14 +18,16 @@ Locate the target checkout, not the skills directory. Check applicable instructi
 
 Resolve links here. Choose by risk and behavior. Read each section once. Match manifests, build targets and CI jobs per component.
 
+When a decision needs expertise, [match available skills by capability](skill-routing.md#especialistas-opcionales) before choosing an approach. Use descriptions first, then load only a permitted match for this step. Keep the requested workflow in charge.
+
 Search [INDEX.tsv](../INDEX.tsv) for unfamiliar topics. Read the narrowest matching range relative to its directory. If stale or absent, follow the links below. Metadata never grants permissions.
 
 Read known files directly. For cross-module impact, query an existing project graph (e.g. Graphify) if available. Verify in source or use targeted search. Never build or refresh indexes in read-only tasks.
 
 - Design, implementation or code review: [development principles](quality.md#principios-de-desarrollo) and the [matching language](quality.md#estándares-por-lenguaje). Local contracts take priority.
-- Domain modeling, ports and adapters, CQRS, events, UI, diagrams, external skills or multiple agents: select the relevant row from [routing](skill-routing.md). Do not invoke another workflow automatically.
+- Domain modeling, ports and adapters, CQRS, events, UI or diagrams: select the relevant [guide](skill-routing.md). For explicit delegation, follow the [agent rules](skill-routing.md#agentes).
 - Shared defaults, boundaries, migrations, storage or external effects: [architecture](architecture.md).
-- Refactoring or suspected duplication and complexity: [code smells](code-smells.md). For maintenance, select the relevant [quality tasks](quality.md#alcance).
+- Improving existing code: start with [scope and baseline](quality.md#alcance). For duplication or complexity, check the relevant [code smells](code-smells.md).
 - Bug, failing check or intermittent behavior: [debugging](debugging.md).
 - Changed behavior, coverage decisions or test edits: [testing](testing.md), even when no test file appears in the diff.
 - Review, audit or nontrivial final diff: [review](review.md). Public contract or configuration changes also require checking affected [documentation](quality.md#6-revisar-la-documentación-las-skills-y-los-ejemplos).

@@ -1,20 +1,23 @@
 kind	path	lines	topic
-readme	README.md	1-107	Harnessia Skills
+readme	README.md	1-131	Harnessia Skills
 readme	README.md	5-20	Primer uso
-readme	README.md	21-64	Instalación
-readme	README.md	25-40	Space gestionado por Harnessia
-readme	README.md	41-57	Proyecto independiente
-readme	README.md	58-64	Qué ve cada cliente
-readme	README.md	65-77	Índice para consultas puntuales
-readme	README.md	78-91	Cómo se organiza
-readme	README.md	92-102	Combinar capacidades
-readme	README.md	103-107	Agentes
+readme	README.md	21-36	Configurar preferencias
+readme	README.md	37-82	Instalación
+readme	README.md	41-58	Space gestionado por Harnessia
+readme	README.md	59-75	Proyecto independiente
+readme	README.md	76-82	Qué ve cada cliente
+readme	README.md	83-95	Índice para consultas puntuales
+readme	README.md	96-109	Cómo se organiza
+readme	README.md	110-122	Mejorar código y combinar capacidades
+readme	README.md	123-131	Roles opcionales
 skill	skills/harnessia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 skill	skills/harnessia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
 skill	skills/harnessia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
+skill	skills/harnessia-setup/SKILL.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
 command	adapters/opencode/harnessia-develop-high.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 command	adapters/opencode/harnessia-develop-low.md	-	Focused development, fix or review. Minimal context and a short result.
 command	adapters/opencode/harnessia-develop-mid.md	-	Develop a feature, fix or review across a module and its direct consumers.
+command	adapters/opencode/harnessia-setup.md	-	Choose skill sources, models and reasoning by topic through a guided project interview.
 agent	agents/harnessia-developer.md	-	Implement a bounded behavior change and verify it against explicit acceptance criteria.
 agent	agents/harnessia-orchestrator.md	-	Coordinate a scoped change, select relevant expertise and verify delivery against the request.
 agent	agents/harnessia-reviewer.md	-	Independently inspect requirements, code and tests for defects and regressions without making changes.
@@ -55,13 +58,13 @@ guide	references/design/layout.md	1-24	Maquetación, accesibilidad y comprobaci�
 guide	references/design/layout.md	3-11	Web
 guide	references/design/layout.md	12-17	Escritorio y móvil nativos
 guide	references/design/layout.md	18-24	Cierre proporcional
-guide	references/lifecycle.md	1-49	Development lifecycle
-guide	references/lifecycle.md	5-10	1. Define the outcome
-guide	references/lifecycle.md	11-32	2. Establish the baseline
-guide	references/lifecycle.md	15-32	Choose references
-guide	references/lifecycle.md	33-38	3. Design and implement
-guide	references/lifecycle.md	39-44	4. Verify
-guide	references/lifecycle.md	45-49	5. Delivery and operation
+guide	references/lifecycle.md	1-53	Development lifecycle
+guide	references/lifecycle.md	7-12	1. Define the outcome
+guide	references/lifecycle.md	13-36	2. Establish the baseline
+guide	references/lifecycle.md	17-36	Choose references
+guide	references/lifecycle.md	37-42	3. Design and implement
+guide	references/lifecycle.md	43-48	4. Verify
+guide	references/lifecycle.md	49-53	5. Delivery and operation
 guide	references/quality.md	1-94	Mejorar la calidad del código
 guide	references/quality.md	5-14	Alcance
 guide	references/quality.md	15-28	Principios de desarrollo
@@ -81,9 +84,10 @@ guide	references/review.md	5-12	Delimitar la revisión
 guide	references/review.md	13-16	1. ¿Cumple el objetivo?
 guide	references/review.md	17-20	2. ¿Es correcta la solución?
 guide	references/review.md	21-25	Cierre
-guide	references/skill-routing.md	1-44	Selección de conocimiento
-guide	references/skill-routing.md	20-36	Especialistas opcionales
-guide	references/skill-routing.md	37-44	Agentes
+guide	references/skill-routing.md	1-66	Selección de conocimiento
+guide	references/skill-routing.md	20-46	Preferencias por tema
+guide	references/skill-routing.md	47-58	Especialistas opcionales
+guide	references/skill-routing.md	59-66	Agentes
 guide	references/standards/csharp.md	1-6	C# y .NET
 guide	references/standards/go.md	1-6	Go
 guide	references/standards/php.md	1-6	PHP

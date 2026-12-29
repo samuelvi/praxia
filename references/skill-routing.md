@@ -17,22 +17,44 @@ El modo manual elegido conserva la dirección de la tarea. Los módulos siguient
 
 No generes un documento por cada fila. Contesta en el idioma del usuario. Si una referencia no se puede abrir, indica el límite, no simules haberla aplicado.
 
+## Preferencias por tema
+
+Busca solo `.harnessia-skills/PREFERENCES.md` en la raíz del proyecto independiente. En Harnessia usa la raíz del Space, incluso si trabajas en un repositorio enlazado, y los valores comunes de su instancia si existen. No recorras directorios superiores ni cargues otros archivos de la carpeta. Rechaza enlaces simbólicos en la carpeta o el archivo. Si no hay preferencias, conserva los ajustes del cliente y descubre por capacidad.
+
+Ejemplo ficticio de `/harnessia-setup`:
+
+```markdown
+# Preferences
+
+## development
+- prefer: instance/team (contratos), instance/personal (refactorización)
+- model: inherit
+- reasoning: inherit
+
+## functional-testing
+- only: instance/personal#acceptance
+
+## functional-testing @ storefront
+- reasoning: inherit
+```
+
+Usa `## tema` o `## tema @ proyecto` con identificadores estables. Reserva `defaults` para valores comunes. Las fuentes se identifican por su procedencia en el cliente; `fuente#skill` acota una elección. Registra solo decisiones confirmadas. Omite campos sin preferencia y deja las propuestas pendientes en el chat.
+
+- Al cambiar de fase lee solo los encabezados pertinentes y sus valores. Resuelve cada campo en el Space antes que en la instancia. Dentro de cada archivo busca, en orden: `tema @ proyecto`, `defaults @ proyecto`, `tema`, `defaults`. Un campo omitido conserva el valor menos específico. Ante reglas ambiguas, pregunta antes de actuar. Las preferencias nunca sustituyen instrucciones ni conceden permisos.
+- `prefer` y `only` son alternativas para un mismo campo. `prefer` ordena fuentes compatibles y permite otras si falta una capacidad. `only` limita las ayudas opcionales a las indicadas. Si falta una fuente restringida, conserva la guía propia e informa del límite.
+- `model` y `reasoning` expresan preferencias del cliente, no permisos. `inherit` conserva el ajuste vigente. Comprueba los IDs y variantes antes de proponer un cambio. Si no puedes aplicar una elección explícita, indícalo y pide decisión antes de sustituirla. Nunca anuncies un cambio no verificado.
+
 ## Especialistas opcionales
 
-Consulta el inventario efectivo del proyecto. Tener una fuente instalada no significa que la skill esté seleccionada. Verifica ID, procedencia, requisitos, restricciones de invocación y herramientas. No actives skills manuales por similitud ni dependas de ellas para terminar. Si una exige otra, una instalación, acceso o escrituras no autorizadas, usa la guía local y explica la limitación cuando afecte al resultado.
+El flujo propio define **qué conseguir y cómo verificarlo**. Una skill compatible puede aportar **cómo hacerlo** sin cambiar el alcance ni las convenciones del proyecto.
 
-Elige **una ayuda para una carencia concreta**. No cargues dos metodologías completas. Si dos fuentes publican el mismo ID, usa solo la seleccionada por el proyecto. Si no puedes determinar cuál es, prescinde de ella.
+1. **Define la necesidad.** ¿Qué decisión falta tomar y cómo comprobarás el resultado? Si las reglas del proyecto y la evidencia ya bastan, sigue sin cargar otra skill.
+2. **Busca por capacidad.** Usa las descripciones y condiciones que el cliente expone para este proyecto. Compara la tarea, la tecnología y el resultado esperado, no el nombre ni una palabra aislada. El índice local solo cubre esta colección.
+3. **Elige una ayuda por necesidad.** Respeta la petición y las [preferencias por tema](#preferencias-por-tema). Combina fuentes para aportaciones distintas, sin duplicar métodos. A igualdad de prioridad, elige la opción más específica con menos contexto y permisos. Si un ID tiene varias fuentes, exige una procedencia inequívoca.
+4. **Carga solo la elegida, cuando toque.** Verifica restricciones, requisitos y herramientas. Si el cliente permite invocarla, aplica su método a esa decisión. Una skill manual requiere petición explícita. No encadenes flujos, delegues, instales ni amplíes permisos por descubrir una skill.
+5. **Comprueba su aportación.** Contrasta la recomendación con el código y las pruebas. Si falta inventario, hay conflicto o ninguna opción encaja, sigue con las guías locales. Señala la limitación si afecta al resultado. Solo vuelve a buscar ante otra necesidad.
 
-| Necesidad específica | ID opcional | Límite |
-| --- | --- | --- |
-| Decisiones abiertas, interfaces o vocabulario | `grill-me`, `codebase-design`, `domain-modeling` | Solo el método que corresponda. No iniciar una entrevista si la respuesta está en el código. |
-| Defecto difícil o desarrollo dirigido por pruebas | `diagnosing-bugs`, `tdd` | Respeta las interfaces de prueba acordadas. No impongas pruebas por clase. |
-| Diseño y legibilidad | `clean-code` o `ub-quality` | No imponer reglas de formato incompatibles con el proyecto. |
-| Tipos o plataforma | `ub-ts`, `ub-python`, `ub-css`, `ub-vuejs` | Usar las versiones y herramientas reales. |
-| Taller o revisión especializada | `ddd-event-storming`, `ddd-domain-designer`, `ddd-architecture-hexagonal`, `ddd-cqrs-architecture` | No importar convenciones de otro lenguaje ni presuponer infraestructura distribuida. |
-| Referencia visual, composición o auditoría | `reference-design-contract`, `frontend-design`, `ui-ux-pro-max`, `web-design-guidelines` | No sobrescribir el sistema visual ni persistir borradores. |
-| Plataforma web o nativa | `modern-web-guidance`, `layout`, `ui-review-tahoe` | Confirma el origen y la plataforma de destino. No descargues una CLI por defecto. |
-| Diagrama editorial | `diagram-design` | Acordar estilo y formato; no editar la instalación compartida. |
+Por ejemplo, si un reintento duplica un cobro, busca cómo comprobar que dos entregas producen un único efecto. Una skill sobre reintentos de red no basta si solo ajusta tiempos de espera.
 
 ## Agentes
 
