@@ -2,6 +2,8 @@
 
 Completa solo los campos que cambian una decisión. Usa el chat por defecto. Un borrador solicitado es temporal. Incorpora a la documentación mantenida solo especificaciones y contratos necesarios.
 
+- [Requisitos](requirements.md): antes de empezar, para fijar alcance, criterios verificables y evidencia.
+- [Decisión de arquitectura (ADR)](adr.md): para registrar una decisión y sus alternativas.
 - [Caso de uso y modelo](use-case.md): antes de diseñar una regla o un límite transaccional.
 - [Operación de API](api-operation.md): para exponer un caso de uso y separar lectura, escritura y contrato.
 - [Evento y proyección](event.md): si hay historial, auditoría o entrega a otros consumidores.

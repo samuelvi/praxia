@@ -21,6 +21,13 @@ Para una revisión operativa, contrasta estos patrones con [Event Sourcing, Azur
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) establece criterios comprobables. [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) ofrece patrones de interacción informativos, no una certificación.
 - [Learn Responsive Design](https://web.dev/learn/design/) y las [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) orientan decisiones específicas para web y plataformas nativas.
 
+## Operación, seguridad y estándares
+
+- [Google SRE Book](https://sre.google/sre-book/table-of-contents/) y [SRE Workbook](https://sre.google/workbook/table-of-contents/) explican SLI, SLO, presupuesto de error, alertas y postmortem. Úsalos para decidir respuesta operativa, no para copiar umbrales.
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) y [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) ofrecen controles verificables de autenticación, autorización y validación. Ajusta el nivel de riesgo al sistema.
+- [NIST Secure Software Development Framework](https://csrc.nist.gov/projects/ssdf) orienta cadena de suministro y verificación de dependencias.
+- [Java Language Specification](https://docs.oracle.com/javase/specs/), [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html), [PostgreSQL documentation](https://www.postgresql.org/docs/) y [SQLite documentation](https://www.sqlite.org/docs.html) son referencias por lenguaje y motor. El proyecto define su convención.
+
 ## Catálogos opcionales
 
 Para ampliar una capacidad concreta: [Matt Pocock](https://github.com/mattpocock/skills), [Uncle Bob](https://github.com/robert-hoffmann/uncle-bob), [Clean Code](https://github.com/btseee/clean-code-skills), [DDD Skills](https://github.com/full-stack-skills/ddd-skills), [Anthropic Skills](https://github.com/anthropics/skills), [OpenDesign](https://github.com/nexu-io/open-design), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), [Apple Skills](https://github.com/rshankras/claude-code-apple-skills) y [Diagram Design](https://github.com/cathrynlavery/diagram-design). No se distribuye su código aquí. Consulta [cómo elegir](skill-routing.md#especialistas-opcionales) antes de combinar métodos.

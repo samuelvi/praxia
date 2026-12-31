@@ -13,6 +13,11 @@ El modo manual elegido conserva la dirección de la tarea. Los módulos siguient
 | Implementar o revisar una interfaz | [Maquetación y accesibilidad](design/layout.md) | Adaptación, interacción y evidencia por destino |
 | Explicar una relación compleja | [Diagramas](design/diagrams.md) | Una vista centrada en una pregunta |
 | Preparar una especificación o un ejemplo | [Plantillas](../templates/README.md) | Solo los campos que cambian la decisión |
+| Fijar requisitos o una decisión de arquitectura | [Requisitos](../templates/requirements.md) · [ADR](../templates/adr.md) | Criterios verificables y alternativas |
+| Proteger límites, entradas o credenciales | [Seguridad](security.md) | Riesgo, control y evidencia |
+| Evaluar una skill externa | [Confianza en skills](skill-safety.md) | Fuente, permisos y hallazgos |
+| Evolucionar API, eventos o esquema | [Compatibilidad](compatibility.md) | Consumidores, versión y migración |
+| Preparar despliegue, alertas o recuperación | [Operación](operations.md) | Señal, umbral y rollback |
 | Justificar el diseño con fuentes | [Autores y bibliografía](bibliography.md) | Fuente primaria y límites de aplicación |
 
 No generes un documento por cada fila. Contesta en el idioma del usuario. Si una referencia no se puede abrir, indica el límite, no simules haberla aplicado.
@@ -51,7 +56,7 @@ El flujo propio define **qué conseguir y cómo verificarlo**. Una skill compati
 1. **Define la necesidad.** ¿Qué decisión falta tomar y cómo comprobarás el resultado? Si las reglas del proyecto y la evidencia ya bastan, sigue sin cargar otra skill.
 2. **Busca por capacidad.** Usa las descripciones y condiciones que el cliente expone para este proyecto. Compara la tarea, la tecnología y el resultado esperado, no el nombre ni una palabra aislada. El índice local solo cubre esta colección.
 3. **Elige una ayuda por necesidad.** Respeta la petición y las [preferencias por tema](#preferencias-por-tema). Combina fuentes para aportaciones distintas, sin duplicar métodos. A igualdad de prioridad, elige la opción más específica con menos contexto y permisos. Si un ID tiene varias fuentes, exige una procedencia inequívoca.
-4. **Carga solo la elegida, cuando toque.** Verifica restricciones, requisitos y herramientas. Si el cliente permite invocarla, aplica su método a esa decisión. Una skill manual requiere petición explícita. No encadenes flujos, delegues, instales ni amplíes permisos por descubrir una skill.
+4. **Carga solo la elegida, cuando toque.** Antes de cargar una skill de una fuente externa, aplica el [filtro de confianza](skill-safety.md). Verifica restricciones, requisitos y herramientas. Si el cliente permite invocarla, aplica su método a esa decisión. Una skill manual requiere petición explícita. No encadenes flujos, delegues, instales ni amplíes permisos por descubrir una skill.
 5. **Comprueba su aportación.** Contrasta la recomendación con el código y las pruebas. Si falta inventario, hay conflicto o ninguna opción encaja, sigue con las guías locales. Señala la limitación si afecta al resultado. Solo vuelve a buscar ante otra necesidad.
 
 Por ejemplo, si un reintento duplica un cobro, busca cómo comprobar que dos entregas producen un único efecto. Una skill sobre reintentos de red no basta si solo ajusta tiempos de espera.

@@ -5,7 +5,7 @@
 - Una excepción de un proyecto se mantiene en sus instrucciones locales.
 - Una regla breve con un responsable claro amplía la guía que ya cubre esa decisión.
 - Un procedimiento repetible con criterio de activación, límites y comprobación propios puede convertirse en una skill manual.
-- Una capacidad externa se selecciona desde su fuente original. Comprueba procedencia, licencia, versión, requisitos y permisos. Si falta, sigue el flujo local o explica el límite. No copies el catálogo ni actives integraciones por defecto.
+- Una capacidad externa se selecciona desde su fuente original. Antes de cargarla, aplica el [filtro de confianza en skills](skill-safety.md): procedencia, licencia, revisión fijada, archivos, permisos y revisión estática. Repítelo al actualizar. Si falta un dato o hay un hallazgo crítico, sigue el flujo local o explica el límite. No copies el catálogo ni actives integraciones por defecto.
 
 ## Convertir experiencia en una regla
 

@@ -97,21 +97,34 @@ Lee solo el intervalo pertinente de la guía. Las filas de skills y comandos lle
 
 Al modificar las guías, ejecuta `python3 -B scripts/catalog.py` y revisa el cambio en `INDEX.tsv`. Con `python3 -B scripts/catalog.py --check` verificas sin escribir las rutas y anclas locales, los tres modos manuales y sus reglas de credenciales, los adaptadores y la vigencia del índice. Usa Python 3.9 o posterior. El índice incluye solo documentación de esta distribución, no el código ni los datos del proyecto que la utiliza.
 
-Si cambias `scripts/`, ejecuta también `python3 -B -m unittest discover -s tests`. Las pruebas trabajan sobre copias temporales y no tocan tus proyectos.
+Si cambias `scripts/`, ejecuta también `python3 -B -m unittest discover -s tests`. Las pruebas trabajan sobre copias temporales y no tocan tus proyectos. El flujo de CI ejecuta `catalog.py --check`, `scripts/evals.py` y las pruebas con Python 3.10 y 3.12.
 
 ## Cómo se organiza
 
 | Necesidad | Referencias |
 | --- | --- |
 | Entender el flujo y escoger ayuda | [Ciclo de desarrollo](references/lifecycle.md) · [Selección de especialistas](references/skill-routing.md) |
+| Fijar requisitos y decisiones | [Requisitos](templates/requirements.md) · [ADR](templates/adr.md) |
 | Modelar reglas y aislar infraestructura | [Arquitectura](references/architecture.md) · [DDD](references/architecture/ddd.md) · [Hexagonal](references/architecture/hexagonal.md) |
 | Elegir persistencia y consistencia | [CQRS y auditoría](references/architecture/cqrs.md) · [Event Sourcing](references/architecture/event-sourcing.md) |
 | Diseñar interfaces | [Dirección visual](references/design/direction.md) · [Maquetación y accesibilidad](references/design/layout.md) · [Diagramas](references/design/diagrams.md) |
 | Mejorar la implementación | [Calidad y estándares por lenguaje](references/quality.md) · [Problemas de diseño](references/code-smells.md) · [Diagnóstico](references/debugging.md) |
+| Proteger límites y skills externas | [Seguridad](references/security.md) · [Confianza en skills](references/skill-safety.md) |
+| Evolucionar contratos y desplegar | [Compatibilidad](references/compatibility.md) · [Operación](references/operations.md) |
 | Validar resultados | [Pruebas](references/testing.md) · [Revisión funcional y técnica](references/review.md) |
 | Consultar ejemplos y fuentes | [Atlas: modelos y estrategia](examples/atlas.md) · [Plantillas](templates/README.md) · [Autores y bibliografía](references/bibliography.md) |
 
 Las guías son referencias, no comandos adicionales. Las plantillas de caso de uso, API, evento e interfaz comparten un ejemplo de reserva de plazas. Para observar confirmación, reintento, conflicto y reconstrucción, ejecuta `python3 -B examples/capacity.py` desde este repositorio. El [ejemplo](examples/capacity.py) conserva un único flujo en memoria y no necesita una base de datos.
+
+## Seguridad y skills externas
+
+La regla de credenciales es obligatoria en los tres modos. Para riesgos de autorización, entradas, dependencias y privacidad, consulta [Seguridad](references/security.md).
+
+Una skill externa es contenido no confiable hasta revisarla. Antes de cargarla, enlazarla o actualizarla, aplica el [filtro de confianza en skills](references/skill-safety.md). Praxia define la política y el criterio; el control técnico de fuentes, permisos, red y aislamiento pertenece a Harnessia o al cliente.
+
+## Evaluar el harness
+
+Los casos de [evals](evals/README.md) comprueban límites observables de los modos: solo lectura, credenciales, filtros, delegación, idioma y rechazo de skills sospechosas. Valídalos con `python3 -B scripts/evals.py`. No llaman a ningún modelo ni ejecutan contenido auditado.
 
 ## Mejorar código y combinar capacidades
 

@@ -1,5 +1,5 @@
 kind	path	lines	topic
-readme	README.md	1-143	Praxia
+readme	README.md	1-156	Praxia
 readme	README.md	5-22	Primer uso
 readme	README.md	23-40	Configurar preferencias
 readme	README.md	41-86	Instalación
@@ -7,10 +7,12 @@ readme	README.md	45-62	Space gestionado por Harnessia
 readme	README.md	63-79	Proyecto independiente
 readme	README.md	80-86	Qué ve cada cliente
 readme	README.md	87-101	Índice para consultas puntuales
-readme	README.md	102-115	Cómo se organiza
-readme	README.md	116-128	Mejorar código y combinar capacidades
-readme	README.md	129-140	Roles y prácticas opcionales
-readme	README.md	141-143	Licencia
+readme	README.md	102-118	Cómo se organiza
+readme	README.md	119-124	Seguridad y skills externas
+readme	README.md	125-128	Evaluar el harness
+readme	README.md	129-141	Mejorar código y combinar capacidades
+readme	README.md	142-153	Roles y prácticas opcionales
+readme	README.md	154-156	Licencia
 skill	skills/praxia-develop-high/SKILL.md	-	Deep development, architecture, migration or audit with risk and release evidence.
 skill	skills/praxia-develop-low/SKILL.md	-	Focused development, fix or review. Minimal context and a short result.
 skill	skills/praxia-develop-mid/SKILL.md	-	Develop a feature, fix or review across a module and its direct consumers.
@@ -46,11 +48,18 @@ guide	references/architecture.md	5-17	Elegir sin imponer patrones
 guide	references/architecture.md	18-23	Antes de cambiar un contrato
 guide	references/architecture.md	24-29	Responsabilidades y dependencias
 guide	references/architecture.md	30-34	Efectos y recuperación
-guide	references/bibliography.md	1-26	Autores, bibliografía y criterios de uso
+guide	references/bibliography.md	1-33	Autores, bibliografía y criterios de uso
 guide	references/bibliography.md	5-17	Modelado y arquitectura
 guide	references/bibliography.md	18-23	Interfaz y experiencia
-guide	references/bibliography.md	24-26	Catálogos opcionales
+guide	references/bibliography.md	24-30	Operación, seguridad y estándares
+guide	references/bibliography.md	31-33	Catálogos opcionales
 guide	references/code-smells.md	1-18	Señales para refactorizar
+guide	references/compatibility.md	1-39	Compatibilidad y evolución de contratos
+guide	references/compatibility.md	5-11	Inventario de consumidores
+guide	references/compatibility.md	12-18	Versionado
+guide	references/compatibility.md	19-25	Deprecación
+guide	references/compatibility.md	26-33	Migración de esquemas y datos
+guide	references/compatibility.md	34-39	Pruebas de contrato
 guide	references/debugging.md	1-9	Diagnóstico de fallos
 guide	references/design/diagrams.md	1-32	Diagramas que explican decisiones
 guide	references/design/direction.md	1-25	Dirección visual y experiencia de uso
@@ -65,51 +74,89 @@ guide	references/extensions.md	1-21	Ampliar el catálogo sin acoplar proyectos
 guide	references/extensions.md	3-9	Elegir dónde vive una práctica
 guide	references/extensions.md	10-15	Convertir experiencia en una regla
 guide	references/extensions.md	16-21	Añadir una skill propia
-guide	references/lifecycle.md	1-53	Development lifecycle
+guide	references/lifecycle.md	1-55	Development lifecycle
 guide	references/lifecycle.md	7-12	1. Define the outcome
-guide	references/lifecycle.md	13-36	2. Establish the baseline
-guide	references/lifecycle.md	17-36	Choose references
-guide	references/lifecycle.md	37-42	3. Design and implement
-guide	references/lifecycle.md	43-48	4. Verify
-guide	references/lifecycle.md	49-53	5. Delivery and operation
-guide	references/quality.md	1-94	Mejorar la calidad del código
+guide	references/lifecycle.md	13-38	2. Establish the baseline
+guide	references/lifecycle.md	17-38	Choose references
+guide	references/lifecycle.md	39-44	3. Design and implement
+guide	references/lifecycle.md	45-50	4. Verify
+guide	references/lifecycle.md	51-55	5. Delivery and operation
+guide	references/operations.md	1-50	Operación y fiabilidad
+guide	references/operations.md	5-11	Observabilidad
+guide	references/operations.md	12-18	Objetivos de servicio
+guide	references/operations.md	19-26	Despliegue y rollback
+guide	references/operations.md	27-33	Migraciones irreversibles
+guide	references/operations.md	34-40	Feature flags y configuración
+guide	references/operations.md	41-47	Incidentes y postmortem
+guide	references/operations.md	48-50	Runbooks
+guide	references/quality.md	1-96	Mejorar la calidad del código
 guide	references/quality.md	5-14	Alcance
 guide	references/quality.md	15-28	Principios de desarrollo
 guide	references/quality.md	29-34	Preparación
-guide	references/quality.md	35-40	Estándares por lenguaje
-guide	references/quality.md	41-46	1. Mejorar el análisis estático y los controles de calidad
-guide	references/quality.md	47-52	2. Refactorizar, deduplicar y extraer constantes
-guide	references/quality.md	53-58	3. Retirar auxiliares exclusivos de pruebas
-guide	references/quality.md	59-62	4. Retirar código heredado o de compatibilidad
-guide	references/quality.md	63-66	5. Corregir errores lógicos
-guide	references/quality.md	67-74	6. Revisar la documentación, las skills y los ejemplos
-guide	references/quality.md	75-78	Pruebas permanentes y comprobaciones temporales
-guide	references/quality.md	79-88	Validar y entregar
-guide	references/quality.md	89-94	Referencias de diseño
+guide	references/quality.md	35-42	Estándares por lenguaje
+guide	references/quality.md	43-48	1. Mejorar el análisis estático y los controles de calidad
+guide	references/quality.md	49-54	2. Refactorizar, deduplicar y extraer constantes
+guide	references/quality.md	55-60	3. Retirar auxiliares exclusivos de pruebas
+guide	references/quality.md	61-64	4. Retirar código heredado o de compatibilidad
+guide	references/quality.md	65-68	5. Corregir errores lógicos
+guide	references/quality.md	69-76	6. Revisar la documentación, las skills y los ejemplos
+guide	references/quality.md	77-80	Pruebas permanentes y comprobaciones temporales
+guide	references/quality.md	81-90	Validar y entregar
+guide	references/quality.md	91-96	Referencias de diseño
 guide	references/review.md	1-25	Revisión funcional y técnica
 guide	references/review.md	5-12	Delimitar la revisión
 guide	references/review.md	13-16	1. ¿Cumple el objetivo?
 guide	references/review.md	17-20	2. ¿Es correcta la solución?
 guide	references/review.md	21-25	Cierre
-guide	references/skill-routing.md	1-66	Selección de conocimiento
-guide	references/skill-routing.md	20-46	Preferencias por tema
-guide	references/skill-routing.md	47-58	Especialistas opcionales
-guide	references/skill-routing.md	59-66	Agentes
+guide	references/security.md	1-54	Seguridad y confianza
+guide	references/security.md	7-18	Modelado de amenazas
+guide	references/security.md	19-26	Autenticación y autorización
+guide	references/security.md	27-34	Validación de entradas y salida
+guide	references/security.md	35-42	Dependencias y cadena de suministro
+guide	references/security.md	43-49	Privacidad y datos
+guide	references/security.md	50-54	Revisión y límites
+guide	references/skill-routing.md	1-71	Selección de conocimiento
+guide	references/skill-routing.md	25-51	Preferencias por tema
+guide	references/skill-routing.md	52-63	Especialistas opcionales
+guide	references/skill-routing.md	64-71	Agentes
+guide	references/skill-safety.md	1-48	Confianza en skills externas
+guide	references/skill-safety.md	7-18	Inventario obligatorio
+guide	references/skill-safety.md	19-31	Revisión estática
+guide	references/skill-safety.md	32-39	Estados de confianza
+guide	references/skill-safety.md	40-45	Uso seguro
+guide	references/skill-safety.md	46-48	Límites
 guide	references/standards/csharp.md	1-6	C# y .NET
 guide	references/standards/go.md	1-6	Go
+guide	references/standards/java.md	1-14	Java
+guide	references/standards/kotlin.md	1-14	Kotlin
 guide	references/standards/php.md	1-6	PHP
 guide	references/standards/python.md	1-6	Python
 guide	references/standards/rust.md	1-7	Rust
+guide	references/standards/sql.md	1-14	SQL
 guide	references/standards/swift.md	1-6	Swift
 guide	references/standards/typescript.md	1-6	JavaScript y TypeScript
 guide	references/testing.md	1-26	Pruebas permanentes y comprobaciones temporales
 guide	references/testing.md	3-12	Decidir si hace falta una prueba
 guide	references/testing.md	13-19	Demostrar comportamiento
 guide	references/testing.md	20-26	Comprobaciones efímeras
-template	templates/README.md	1-10	Plantillas de trabajo
+template	templates/README.md	1-12	Plantillas de trabajo
+template	templates/adr.md	1-29	ADR: [título de la decisión]
+template	templates/adr.md	7-10	Contexto
+template	templates/adr.md	11-14	Decisión
+template	templates/adr.md	15-20	Alternativas
+template	templates/adr.md	21-26	Consecuencias
+template	templates/adr.md	27-29	Evidencia
 template	templates/api-operation.md	1-21	Operación de API: [nombre]
 template	templates/event.md	1-24	Evento: [hecho en pasado]
 template	templates/interface.md	1-10	Interfaz: [tarea principal]
+template	templates/requirements.md	1-36	Requisitos
+template	templates/requirements.md	5-8	Problema
+template	templates/requirements.md	9-12	Usuarios y contexto
+template	templates/requirements.md	13-17	Alcance
+template	templates/requirements.md	18-22	Exclusiones
+template	templates/requirements.md	23-28	Criterios de aceptación
+template	templates/requirements.md	29-33	Riesgos y supuestos
+template	templates/requirements.md	34-36	Evidencia prevista
 template	templates/use-case.md	1-11	Caso de uso: [intención]
 example	examples/atlas.md	1-122	Atlas: de tres preguntas a una estrategia
 example	examples/atlas.md	5-14	Situación
